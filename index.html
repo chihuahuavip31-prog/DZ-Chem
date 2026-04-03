@@ -1,0 +1,2665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chemistry Mastery | Grade 10 to University</title>
+<style>
+  :root {
+    --green: #00ff88;
+    --green-dark: #00c96a;
+    --green-dim: #00ff8833;
+    --green-border: #00ff8855;
+    --bg: #050f05;
+    --bg2: #081408;
+    --bg3: #0d1f0d;
+    --bg4: #112211;
+    --card: #0a1a0a;
+    --card2: #0e200e;
+    --text: #e8f5e8;
+    --text-dim: #8aad8a;
+    --text-muted: #4a6a4a;
+    --white: #f0fff0;
+    --red: #ff4444;
+    --yellow: #ffdd44;
+    --border: #1a3a1a;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg2); }
+  ::-webkit-scrollbar-thumb { background: var(--green-dark); border-radius: 3px; }
+
+  /* HEADER */
+  header {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    background: rgba(5,15,5,0.95);
+    border-bottom: 1px solid var(--green-border);
+    backdrop-filter: blur(10px);
+    padding: 0 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 60px;
+  }
+  .logo {
+    font-size: 1.3rem; font-weight: 800; letter-spacing: 2px;
+    color: var(--green); text-transform: uppercase;
+  }
+  .logo span { color: var(--text-dim); font-weight: 300; }
+  nav { display: flex; gap: 0.3rem; flex-wrap: wrap; }
+  nav a {
+    color: var(--text-dim); text-decoration: none; padding: 0.3rem 0.8rem;
+    border-radius: 4px; font-size: 0.78rem; font-weight: 500; letter-spacing: 0.5px;
+    transition: all 0.2s; border: 1px solid transparent; text-transform: uppercase;
+  }
+  nav a:hover, nav a.active {
+    color: var(--green); border-color: var(--green-border);
+    background: var(--green-dim);
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    text-align: center; padding: 6rem 2rem 4rem;
+    background: radial-gradient(ellipse at center, #0a200a 0%, #050f05 70%);
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: ''; position: absolute; inset: 0;
+    background: repeating-linear-gradient(
+      0deg, transparent, transparent 60px,
+      rgba(0,255,136,0.02) 60px, rgba(0,255,136,0.02) 61px
+    ),
+    repeating-linear-gradient(
+      90deg, transparent, transparent 60px,
+      rgba(0,255,136,0.02) 60px, rgba(0,255,136,0.02) 61px
+    );
+  }
+  .hero-content { position: relative; z-index: 1; max-width: 800px; }
+  .hero-badge {
+    display: inline-block; background: var(--green-dim); border: 1px solid var(--green-border);
+    color: var(--green); padding: 0.3rem 1rem; border-radius: 20px;
+    font-size: 0.75rem; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 2rem;
+  }
+  .hero h1 {
+    font-size: clamp(2.5rem, 6vw, 5rem); font-weight: 900; line-height: 1.1;
+    color: var(--white); margin-bottom: 1.5rem; letter-spacing: -1px;
+  }
+  .hero h1 .accent { color: var(--green); }
+  .hero p {
+    font-size: 1.15rem; color: var(--text-dim); max-width: 600px; margin: 0 auto 2.5rem;
+  }
+  .hero-stats {
+    display: flex; gap: 3rem; justify-content: center; margin-bottom: 3rem; flex-wrap: wrap;
+  }
+  .hero-stat { text-align: center; }
+  .hero-stat-num {
+    font-size: 2rem; font-weight: 800; color: var(--green); display: block;
+  }
+  .hero-stat-label { font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; }
+  .btn {
+    display: inline-block; padding: 0.9rem 2.5rem;
+    background: var(--green); color: #000; font-weight: 800;
+    text-decoration: none; border-radius: 6px; font-size: 0.95rem;
+    letter-spacing: 1px; text-transform: uppercase; border: none; cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn:hover { background: var(--green-dark); transform: translateY(-2px); }
+  .btn-outline {
+    background: transparent; color: var(--green);
+    border: 1.5px solid var(--green); margin-left: 1rem;
+  }
+  .btn-outline:hover { background: var(--green-dim); }
+
+  /* PROGRESS BAR */
+  .progress-bar-wrap {
+    position: fixed; top: 60px; left: 0; right: 0; height: 3px;
+    background: var(--bg2); z-index: 999;
+  }
+  .progress-bar { height: 100%; background: var(--green); width: 0%; transition: width 0.1s; }
+
+  /* SECTIONS */
+  .section { padding: 6rem 2rem; max-width: 1100px; margin: 0 auto; }
+  .section-header { text-align: center; margin-bottom: 4rem; }
+  .section-label {
+    display: inline-block; color: var(--green); font-size: 0.75rem;
+    letter-spacing: 3px; text-transform: uppercase; margin-bottom: 1rem;
+    border-bottom: 1px solid var(--green-border); padding-bottom: 0.3rem;
+  }
+  .section-title {
+    font-size: clamp(1.8rem, 4vw, 3rem); font-weight: 800; color: var(--white);
+    line-height: 1.2; margin-bottom: 1rem;
+  }
+  .section-subtitle { color: var(--text-dim); font-size: 1.05rem; max-width: 600px; margin: 0 auto; }
+
+  /* COURSE OVERVIEW CARDS */
+  .course-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem;
+  }
+  .course-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 12px; padding: 2rem; cursor: pointer;
+    transition: all 0.3s; position: relative; overflow: hidden;
+  }
+  .course-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: var(--green); transform: scaleX(0); transition: transform 0.3s;
+  }
+  .course-card:hover { border-color: var(--green-border); transform: translateY(-4px); }
+  .course-card:hover::before { transform: scaleX(1); }
+  .course-card-level {
+    display: inline-block; background: var(--green-dim); color: var(--green);
+    font-size: 0.7rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
+    padding: 0.2rem 0.6rem; border-radius: 3px; margin-bottom: 1rem;
+  }
+  .course-card h3 { font-size: 1.2rem; color: var(--white); margin-bottom: 0.5rem; font-weight: 700; }
+  .course-card p { color: var(--text-dim); font-size: 0.9rem; }
+  .course-card-meta { display: flex; gap: 1rem; margin-top: 1.5rem; font-size: 0.8rem; color: var(--text-muted); }
+
+  /* CHAPTER PAGES */
+  .chapter-page { display: none; }
+  .chapter-page.active { display: block; }
+  .chapter-hero {
+    background: linear-gradient(135deg, var(--bg3), var(--bg));
+    border: 1px solid var(--border); border-radius: 16px;
+    padding: 3rem; margin-bottom: 3rem;
+  }
+  .chapter-hero .level-badge {
+    display: inline-block; background: var(--green); color: #000;
+    font-size: 0.7rem; font-weight: 800; letter-spacing: 2px; text-transform: uppercase;
+    padding: 0.25rem 0.8rem; border-radius: 3px; margin-bottom: 1rem;
+  }
+  .chapter-hero h2 { font-size: 2.2rem; color: var(--white); font-weight: 800; margin-bottom: 1rem; }
+  .chapter-hero p { color: var(--text-dim); font-size: 1.05rem; max-width: 700px; }
+
+  /* LESSON BLOCKS */
+  .lesson { margin-bottom: 4rem; }
+  .lesson-title {
+    font-size: 1.6rem; color: var(--green); font-weight: 700;
+    border-left: 4px solid var(--green); padding-left: 1rem;
+    margin-bottom: 1.5rem;
+  }
+  .lesson-body { color: var(--text); font-size: 1rem; line-height: 1.9; }
+  .lesson-body p { margin-bottom: 1.2rem; }
+  .lesson-body strong { color: var(--white); }
+  .lesson-body em { color: var(--green); font-style: normal; font-weight: 600; }
+
+  /* INFO BOXES */
+  .info-box {
+    border-radius: 10px; padding: 1.5rem 1.5rem 1.5rem 2rem;
+    margin: 1.5rem 0; border-left: 4px solid;
+  }
+  .info-box.note { background: rgba(0,100,255,0.07); border-color: #0066ff; }
+  .info-box.tip { background: rgba(0,255,136,0.07); border-color: var(--green); }
+  .info-box.warning { background: rgba(255,220,0,0.07); border-color: var(--yellow); }
+  .info-box.example { background: rgba(0,255,136,0.05); border-color: var(--green-dark); }
+  .info-box-title {
+    font-size: 0.75rem; text-transform: uppercase; letter-spacing: 2px;
+    font-weight: 700; margin-bottom: 0.5rem;
+  }
+  .info-box.note .info-box-title { color: #4499ff; }
+  .info-box.tip .info-box-title { color: var(--green); }
+  .info-box.warning .info-box-title { color: var(--yellow); }
+  .info-box.example .info-box-title { color: var(--green-dark); }
+  .info-box p, .info-box li { color: var(--text-dim); font-size: 0.95rem; }
+  .info-box ul { padding-left: 1.2rem; }
+  .info-box li { margin-bottom: 0.3rem; }
+
+  /* TABLES */
+  .table-wrap { overflow-x: auto; margin: 1.5rem 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+  th {
+    background: var(--bg4); color: var(--green); font-size: 0.75rem;
+    text-transform: uppercase; letter-spacing: 1px; padding: 0.9rem 1rem;
+    text-align: left; border-bottom: 2px solid var(--green-border);
+  }
+  td {
+    padding: 0.75rem 1rem; border-bottom: 1px solid var(--border);
+    color: var(--text-dim); vertical-align: top;
+  }
+  tr:hover td { background: var(--bg3); color: var(--text); }
+  .formula-cell { color: var(--green); font-family: monospace; font-size: 1rem; font-weight: 600; }
+
+  /* FORMULA DISPLAY */
+  .formula-box {
+    background: var(--bg4); border: 1px solid var(--green-border);
+    border-radius: 8px; padding: 1.2rem 1.5rem; margin: 1.2rem 0;
+    font-family: 'Courier New', monospace; font-size: 1.05rem;
+    color: var(--green); letter-spacing: 0.5px;
+  }
+  .formula-box .formula-label {
+    font-family: 'Segoe UI', sans-serif; font-size: 0.7rem;
+    text-transform: uppercase; letter-spacing: 2px; color: var(--text-muted);
+    margin-bottom: 0.4rem; display: block;
+  }
+
+  /* PERIODIC TABLE MINI */
+  .periodic-mini {
+    display: grid; grid-template-columns: repeat(18, 1fr); gap: 2px;
+    background: var(--bg3); border: 1px solid var(--border);
+    border-radius: 8px; padding: 1rem; margin: 1.5rem 0;
+    overflow-x: auto;
+  }
+  .elem {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 3px; padding: 3px; text-align: center;
+    font-size: 0.55rem; cursor: pointer; transition: all 0.15s; min-width: 28px;
+  }
+  .elem:hover { background: var(--green-dim); border-color: var(--green); transform: scale(1.2); z-index: 1; position: relative; }
+  .elem .sym { color: var(--white); font-weight: 700; font-size: 0.7rem; display: block; }
+  .elem .num { color: var(--text-muted); font-size: 0.45rem; display: block; }
+  .elem.metal { border-color: #2a4a2a; }
+  .elem.nonmetal { border-color: #1a2a4a; }
+  .elem.noble { border-color: #3a1a3a; }
+  .elem.transition { border-color: #3a3a1a; }
+  .elem.highlighted { background: var(--green-dim); border-color: var(--green); }
+
+  /* QUIZ SECTION */
+  .quiz-section {
+    background: var(--card2); border: 1px solid var(--border);
+    border-radius: 16px; padding: 2.5rem; margin: 3rem 0;
+  }
+  .quiz-header { margin-bottom: 2rem; }
+  .quiz-header h3 {
+    font-size: 1.4rem; color: var(--white); font-weight: 700; margin-bottom: 0.5rem;
+  }
+  .quiz-header p { color: var(--text-dim); font-size: 0.9rem; }
+  .quiz-question { margin-bottom: 2rem; }
+  .quiz-question-text {
+    font-size: 1rem; color: var(--white); font-weight: 600; margin-bottom: 1rem;
+    padding: 1rem; background: var(--bg3); border-radius: 8px; border-left: 3px solid var(--green);
+  }
+  .quiz-options { display: flex; flex-direction: column; gap: 0.6rem; }
+  .quiz-option {
+    display: flex; align-items: center; gap: 0.8rem;
+    padding: 0.8rem 1.2rem; border: 1.5px solid var(--border);
+    border-radius: 8px; cursor: pointer; transition: all 0.2s;
+    background: var(--card); color: var(--text-dim); font-size: 0.95rem;
+  }
+  .quiz-option:hover { border-color: var(--green-border); color: var(--text); background: var(--bg3); }
+  .quiz-option.selected { border-color: var(--green); background: var(--green-dim); color: var(--white); }
+  .quiz-option.correct { border-color: var(--green); background: rgba(0,255,136,0.15); color: var(--green); }
+  .quiz-option.wrong { border-color: var(--red); background: rgba(255,68,68,0.1); color: var(--red); }
+  .quiz-option .opt-letter {
+    width: 24px; height: 24px; border-radius: 50%; border: 1.5px solid currentColor;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.75rem; font-weight: 700; flex-shrink: 0;
+  }
+  .quiz-feedback {
+    margin-top: 0.8rem; padding: 0.8rem 1rem; border-radius: 6px;
+    font-size: 0.9rem; display: none;
+  }
+  .quiz-feedback.show { display: block; }
+  .quiz-feedback.correct { background: rgba(0,255,136,0.1); color: var(--green); border-left: 3px solid var(--green); }
+  .quiz-feedback.wrong { background: rgba(255,68,68,0.1); color: var(--red); border-left: 3px solid var(--red); }
+  .quiz-submit {
+    background: var(--green); color: #000; border: none; padding: 0.8rem 2rem;
+    border-radius: 6px; font-weight: 800; font-size: 0.9rem; cursor: pointer;
+    letter-spacing: 1px; text-transform: uppercase; transition: all 0.2s; margin-top: 1rem;
+  }
+  .quiz-submit:hover { background: var(--green-dark); }
+  .quiz-score {
+    background: var(--bg4); border: 1px solid var(--green-border);
+    border-radius: 10px; padding: 1.5rem; text-align: center; margin-top: 1.5rem;
+    display: none;
+  }
+  .quiz-score.show { display: block; }
+  .quiz-score-num { font-size: 3rem; font-weight: 900; color: var(--green); }
+  .quiz-score-label { color: var(--text-dim); margin-top: 0.3rem; }
+
+  /* REACTION BUILDER */
+  .reaction-builder {
+    background: var(--bg4); border: 1px solid var(--border);
+    border-radius: 12px; padding: 2rem; margin: 2rem 0;
+  }
+  .reaction-builder h4 { color: var(--green); font-size: 1rem; margin-bottom: 1.5rem; letter-spacing: 1px; text-transform: uppercase; }
+  .reaction-row {
+    display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 1rem;
+  }
+  .reaction-input {
+    background: var(--card); border: 1.5px solid var(--border); color: var(--text);
+    padding: 0.6rem 1rem; border-radius: 6px; font-size: 0.95rem; width: 120px;
+    transition: border-color 0.2s;
+  }
+  .reaction-input:focus { outline: none; border-color: var(--green); }
+  .reaction-arrow { color: var(--green); font-size: 1.5rem; font-weight: 300; }
+  .reaction-btn {
+    background: transparent; border: 1.5px solid var(--green-border);
+    color: var(--green); padding: 0.6rem 1.2rem; border-radius: 6px;
+    cursor: pointer; font-size: 0.85rem; transition: all 0.2s;
+  }
+  .reaction-btn:hover { background: var(--green-dim); }
+  .reaction-result {
+    background: var(--card); border-radius: 8px; padding: 1rem 1.5rem;
+    color: var(--green); font-family: monospace; font-size: 1rem; margin-top: 1rem;
+    border: 1px solid var(--green-border); display: none;
+  }
+  .reaction-result.show { display: block; }
+
+  /* ELEMENT VIEWER */
+  .element-viewer {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin: 2rem 0;
+  }
+  .element-card-big {
+    background: var(--bg4); border: 1px solid var(--green-border);
+    border-radius: 12px; padding: 2rem; text-align: center; display: none;
+  }
+  .element-card-big.show { display: block; }
+  .element-symbol {
+    font-size: 4rem; font-weight: 900; color: var(--green); display: block; line-height: 1;
+  }
+  .element-name { font-size: 1.2rem; color: var(--white); font-weight: 600; margin: 0.5rem 0; }
+  .element-num { color: var(--text-muted); font-size: 0.9rem; }
+  .element-props { text-align: left; margin-top: 1rem; }
+  .element-prop { display: flex; justify-content: space-between; padding: 0.4rem 0; border-bottom: 1px solid var(--border); font-size: 0.85rem; }
+  .element-prop-key { color: var(--text-muted); }
+  .element-prop-val { color: var(--text); font-weight: 500; }
+
+  /* SIDEBAR NAV */
+  .chapter-nav {
+    position: sticky; top: 80px; background: var(--card);
+    border: 1px solid var(--border); border-radius: 10px; padding: 1.5rem;
+    max-height: calc(100vh - 100px); overflow-y: auto;
+  }
+  .chapter-nav h4 { color: var(--green); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 1rem; }
+  .chapter-nav a {
+    display: block; color: var(--text-muted); text-decoration: none;
+    padding: 0.4rem 0; font-size: 0.85rem; border-left: 2px solid transparent;
+    padding-left: 0.8rem; transition: all 0.2s;
+  }
+  .chapter-nav a:hover { color: var(--green); border-color: var(--green); }
+  .chapter-nav a.active { color: var(--green); border-color: var(--green); }
+
+  /* TWO COLUMN */
+  .two-col { display: grid; grid-template-columns: 1fr 3fr; gap: 2rem; align-items: start; }
+
+  /* DIVIDER */
+  .divider {
+    border: none; border-top: 1px solid var(--border);
+    margin: 4rem 0;
+  }
+
+  /* STEP BOXES */
+  .steps { counter-reset: step; }
+  .step {
+    display: flex; gap: 1.5rem; margin-bottom: 1.5rem;
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 10px; padding: 1.5rem;
+  }
+  .step-num {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: var(--green); color: #000; font-weight: 900;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.9rem; flex-shrink: 0;
+    counter-increment: step;
+  }
+  .step-content h4 { color: var(--white); font-weight: 700; margin-bottom: 0.4rem; }
+  .step-content p { color: var(--text-dim); font-size: 0.95rem; }
+
+  /* NAMING RULES */
+  .rule-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin: 1.5rem 0; }
+  .rule-card {
+    background: var(--bg4); border: 1px solid var(--border);
+    border-radius: 8px; padding: 1.2rem; text-align: center;
+  }
+  .rule-card .prefix { font-size: 1.5rem; font-weight: 900; color: var(--green); }
+  .rule-card .meaning { color: var(--text-dim); font-size: 0.85rem; margin-top: 0.3rem; }
+  .rule-card .example { color: var(--text-muted); font-size: 0.78rem; margin-top: 0.3rem; font-family: monospace; }
+
+  /* VALENCE DIAGRAM */
+  .valence-diagram {
+    display: flex; gap: 0.5rem; align-items: center; justify-content: center;
+    flex-wrap: wrap; padding: 1.5rem; background: var(--bg4);
+    border-radius: 10px; margin: 1.5rem 0; border: 1px solid var(--border);
+  }
+  .shell-ring {
+    position: relative; display: flex; align-items: center; justify-content: center;
+  }
+
+  /* COLLAPSIBLE */
+  .collapsible { margin: 1rem 0; }
+  .collapsible-header {
+    display: flex; justify-content: space-between; align-items: center;
+    background: var(--card); border: 1px solid var(--border);
+    padding: 1rem 1.2rem; border-radius: 8px; cursor: pointer;
+    transition: all 0.2s; font-weight: 600; color: var(--white);
+  }
+  .collapsible-header:hover { border-color: var(--green-border); background: var(--bg3); }
+  .collapsible-icon { color: var(--green); transition: transform 0.3s; font-size: 1.2rem; }
+  .collapsible-icon.open { transform: rotate(45deg); }
+  .collapsible-body {
+    background: var(--bg3); border: 1px solid var(--border); border-top: none;
+    border-radius: 0 0 8px 8px; padding: 1.5rem; display: none;
+  }
+  .collapsible-body.open { display: block; }
+  .collapsible-body p, .collapsible-body li { color: var(--text-dim); font-size: 0.95rem; margin-bottom: 0.5rem; }
+  .collapsible-body ul { padding-left: 1.2rem; }
+
+  /* FOOTER */
+  footer {
+    background: var(--bg2); border-top: 1px solid var(--border);
+    padding: 4rem 2rem; text-align: center;
+  }
+  footer p { color: var(--text-muted); font-size: 0.85rem; margin-bottom: 0.5rem; }
+  footer .footer-logo { font-size: 1.5rem; color: var(--green); font-weight: 900; margin-bottom: 1rem; letter-spacing: 2px; }
+
+  /* BACK BTN */
+  .back-btn {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    color: var(--text-muted); text-decoration: none; font-size: 0.85rem;
+    padding: 0.5rem 1rem; border: 1px solid var(--border); border-radius: 6px;
+    margin-bottom: 2rem; transition: all 0.2s; cursor: pointer; background: none;
+  }
+  .back-btn:hover { color: var(--green); border-color: var(--green-border); }
+
+  /* HIGHLIGHT */
+  .hl { color: var(--green); font-weight: 700; }
+  .hl-yellow { color: var(--yellow); font-weight: 700; }
+
+  /* CHAPTER PROGRESS */
+  .chapter-progress {
+    background: var(--bg3); border: 1px solid var(--border);
+    border-radius: 8px; padding: 1rem 1.5rem; margin-bottom: 2rem;
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .chapter-progress-label { color: var(--text-dim); font-size: 0.85rem; flex: 1; }
+  .chapter-progress-bar-wrap { flex: 3; height: 6px; background: var(--bg2); border-radius: 3px; }
+  .chapter-progress-bar { height: 100%; background: var(--green); border-radius: 3px; transition: width 0.5s; }
+  .chapter-progress-pct { color: var(--green); font-size: 0.85rem; font-weight: 700; min-width: 40px; text-align: right; }
+
+  /* NEXT/PREV CHAPTER */
+  .chapter-nav-btns {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-top: 4rem; padding-top: 2rem; border-top: 1px solid var(--border);
+  }
+  .chapter-nav-btn {
+    background: var(--card); border: 1.5px solid var(--border);
+    color: var(--text-dim); padding: 0.8rem 1.5rem; border-radius: 8px;
+    cursor: pointer; font-size: 0.9rem; transition: all 0.2s;
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+  .chapter-nav-btn:hover { border-color: var(--green-border); color: var(--green); }
+
+  /* TOOLTIP */
+  .tooltip { position: relative; display: inline-block; cursor: help; border-bottom: 1px dotted var(--green); color: var(--green); }
+  .tooltip .tooltip-text {
+    visibility: hidden; background: var(--bg4); color: var(--text);
+    border: 1px solid var(--green-border); border-radius: 6px;
+    padding: 0.5rem 0.8rem; font-size: 0.8rem; white-space: nowrap;
+    position: absolute; z-index: 10; bottom: 125%; left: 50%; transform: translateX(-50%);
+    transition: opacity 0.2s; opacity: 0;
+  }
+  .tooltip:hover .tooltip-text { visibility: visible; opacity: 1; }
+
+  /* INTERACTIVE NAMING TOOL */
+  .naming-tool {
+    background: var(--bg4); border: 1px solid var(--border);
+    border-radius: 12px; padding: 2rem; margin: 2rem 0;
+  }
+  .naming-tool h4 { color: var(--green); margin-bottom: 1.5rem; font-size: 1rem; text-transform: uppercase; letter-spacing: 1px; }
+  .naming-tool-row { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; margin-bottom: 1rem; }
+  .naming-select {
+    background: var(--card); border: 1.5px solid var(--border); color: var(--text);
+    padding: 0.6rem 1rem; border-radius: 6px; font-size: 0.95rem;
+    appearance: none; cursor: pointer;
+  }
+  .naming-select:focus { outline: none; border-color: var(--green); }
+  .naming-result {
+    background: var(--card); border: 1px solid var(--green-border);
+    border-radius: 8px; padding: 1rem 1.5rem; color: var(--green);
+    font-family: monospace; font-size: 1.1rem; margin-top: 1rem;
+  }
+  .naming-result-label { color: var(--text-muted); font-family: sans-serif; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 0.3rem; }
+
+  /* MOLE CALCULATOR */
+  .calc-tool {
+    background: var(--bg4); border: 1px solid var(--border);
+    border-radius: 12px; padding: 2rem; margin: 2rem 0;
+  }
+  .calc-tool h4 { color: var(--green); margin-bottom: 1.5rem; text-transform: uppercase; letter-spacing: 1px; font-size: 1rem; }
+  .calc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .calc-field label { display: block; color: var(--text-dim); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 0.4rem; }
+  .calc-field input {
+    width: 100%; background: var(--card); border: 1.5px solid var(--border);
+    color: var(--text); padding: 0.7rem 1rem; border-radius: 6px; font-size: 0.95rem;
+  }
+  .calc-field input:focus { outline: none; border-color: var(--green); }
+  .calc-answer {
+    background: var(--card); border: 1px solid var(--green-border);
+    border-radius: 8px; padding: 1rem 1.5rem; margin-top: 1rem;
+    color: var(--green); font-size: 1.2rem; font-weight: 700; text-align: center;
+    display: none;
+  }
+  .calc-answer.show { display: block; }
+
+  @media (max-width: 768px) {
+    .two-col { grid-template-columns: 1fr; }
+    .chapter-nav { display: none; }
+    .element-viewer { grid-template-columns: 1fr; }
+    nav { display: none; }
+    .calc-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- PROGRESS BAR -->
+<div class="progress-bar-wrap"><div class="progress-bar" id="progressBar"></div></div>
+
+<!-- HEADER -->
+<header>
+  <div class="logo">Chem<span>Mastery</span></div>
+  <nav id="mainNav">
+    <a href="#" onclick="showPage('home')" class="active" id="nav-home">Home</a>
+    <a href="#" onclick="showPage('ch1')" id="nav-ch1">Nomenclature</a>
+    <a href="#" onclick="showPage('ch2')" id="nav-ch2">Atomic Theory</a>
+    <a href="#" onclick="showPage('ch3')" id="nav-ch3">Bonding</a>
+    <a href="#" onclick="showPage('ch4')" id="nav-ch4">Stoichiometry</a>
+    <a href="#" onclick="showPage('ch5')" id="nav-ch5">States of Matter</a>
+    <a href="#" onclick="showPage('ch6')" id="nav-ch6">Thermodynamics</a>
+    <a href="#" onclick="showPage('ch7')" id="nav-ch7">Equilibrium</a>
+    <a href="#" onclick="showPage('ch8')" id="nav-ch8">Acids and Bases</a>
+    <a href="#" onclick="showPage('ch9')" id="nav-ch9">Electrochemistry</a>
+    <a href="#" onclick="showPage('ch10')" id="nav-ch10">Organic Chemistry</a>
+  </nav>
+</header>
+
+<!-- HOME PAGE -->
+<div id="page-home">
+  <div class="hero">
+    <div class="hero-content">
+      <div class="hero-badge">Grade 10 to University Level</div>
+      <h1>Master <span class="accent">Chemistry</span> from the Ground Up</h1>
+      <p>A complete, structured chemistry course covering everything from naming compounds to university-level organic chemistry. No prior knowledge required.</p>
+      <div class="hero-stats">
+        <div class="hero-stat"><span class="hero-stat-num">10</span><span class="hero-stat-label">Full Chapters</span></div>
+        <div class="hero-stat"><span class="hero-stat-num">50+</span><span class="hero-stat-label">Lessons</span></div>
+        <div class="hero-stat"><span class="hero-stat-num">100+</span><span class="hero-stat-label">Quiz Questions</span></div>
+        <div class="hero-stat"><span class="hero-stat-num">Free</span><span class="hero-stat-label">Always</span></div>
+      </div>
+      <a href="#overview" class="btn">Start Learning</a>
+      <a href="#overview" class="btn btn-outline">View Chapters</a>
+    </div>
+  </div>
+
+  <div class="section" id="overview">
+    <div class="section-header">
+      <span class="section-label">Course Structure</span>
+      <h2 class="section-title">Everything You Need to Know</h2>
+      <p class="section-subtitle">Each chapter builds on the last. Start from the beginning or jump to any topic.</p>
+    </div>
+
+    <div class="course-grid">
+      <div class="course-card" onclick="showPage('ch1')">
+        <span class="course-card-level">Chapter 01 - Grade 10</span>
+        <h3>Chemical Nomenclature</h3>
+        <p>Learn the language of chemistry. Prefixes like mono, di, tri, tetra, naming ionic and covalent compounds, acids and polyatomic ions.</p>
+        <div class="course-card-meta"><span>8 Lessons</span><span>12 Quiz Questions</span></div>
+      </div>
+      <div class="course-card" onclick="showPage('ch2')">
+        <span class="course-card-level">Chapter 02 - Grade 10-11</span>
+        <h3>Atomic Theory and Structure</h3>
+        <p>The atom from Dalton to the quantum model. Protons, neutrons, electrons, electron configuration, periodic trends, and isotopes.</p>
+        <div class="course-card-meta"><span>7 Lessons</span><span>10 Quiz Questions</span></div>
+      </div>
+      <div class="course-card" onclick="showPage('ch3')">
+        <span class="course-card-level">Chapter 03 - Grade 10-11</span>
+        <h3>Chemical Bonding</h3>
+        <p>Ionic bonds, covalent bonds, metallic bonds, VSEPR theory, molecular geometry, polarity, and intermolecular forces explained clearly.</p>
+        <div class="course-card-meta"><span>9 Lessons</span><span>12 Quiz Questions</span></div>
+      </div>
+      <div class="course-card" onclick="showPage('ch4')">
+        <span class="course-card-level">Chapter 04 - Grade 11</span>
+        <h3>Stoichiometry and Reactions</h3>
+        <p>Balancing equations, the mole concept, limiting reagents, percent yield, reaction types, and how to do mole calculations step by step.</p>
+        <div class="course-card-meta"><span>8 Lessons</span><span>12 Quiz Questions</span></div>
+      </div>
+      <div class="course-card" onclick="showPage('ch5')">
+        <span class="course-card-level">Chapter 05 - Grade 11</span>
+        <h3>States of Matter and Gas Laws</h3>
+        <p>Solids, liquids, gases, and plasma. Boyle's Law, Charles's Law, the ideal gas law, kinetic molecular theory, and real gases.</p>
+        <div class="course-card-meta"><span>7 Lessons</span><span>10 Quiz Questions</span></div>
+      </div>
+      <div class="course-card" onclick="showPage('ch6')">
+        <span class="course-card-level">Chapter 06 - Grade 11-12</span>
+        <h3>Thermodynamics</h3>
+        <p>Energy changes in reactions, enthalpy, entropy, Gibbs free energy, Hess's Law, calorimetry, and spontaneous reactions.</p>
+        <div class="course-card-meta"><span>7 Lessons</span><span>10 Quiz Questions</span></div>
+      </div>
+      <div class="course-card" onclick="showPage('ch7')">
+        <span class="course-card-level">Chapter 07 - Grade 12</span>
+        <h3>Chemical Equilibrium</h3>
+        <p>Dynamic equilibrium, Le Chatelier's Principle, the equilibrium constant K, ICE tables, solubility product Ksp, and reaction quotient Q.</p>
+        <div class="course-card-meta"><span>7 Lessons</span><span>10 Quiz Questions</span></div>
+      </div>
+      <div class="course-card" onclick="showPage('ch8')">
+        <span class="course-card-level">Chapter 08 - Grade 12</span>
+        <h3>Acids, Bases and Buffers</h3>
+        <p>Arrhenius, Bronsted-Lowry, and Lewis theories. pH and pOH, Ka and Kb, titrations, buffers, and acid-base indicators.</p>
+        <div class="course-card-meta"><span>8 Lessons</span><span>12 Quiz Questions</span></div>
+      </div>
+      <div class="course-card" onclick="showPage('ch9')">
+        <span class="course-card-level">Chapter 09 - University Year 1</span>
+        <h3>Electrochemistry</h3>
+        <p>Oxidation and reduction, half-reactions, galvanic cells, standard reduction potentials, electrolysis, and the Nernst equation.</p>
+        <div class="course-card-meta"><span>7 Lessons</span><span>10 Quiz Questions</span></div>
+      </div>
+      <div class="course-card" onclick="showPage('ch10')">
+        <span class="course-card-level">Chapter 10 - University Year 1-2</span>
+        <h3>Organic Chemistry</h3>
+        <p>Hydrocarbons, functional groups, IUPAC naming, reaction mechanisms, isomers, stereochemistry, and introduction to reaction types.</p>
+        <div class="course-card-meta"><span>9 Lessons</span><span>14 Quiz Questions</span></div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-logo">ChemMastery</div>
+    <p>A complete free chemistry education from Grade 10 to University.</p>
+    <p>Built to make chemistry accessible to every student.</p>
+  </footer>
+</div>
+
+<!-- ====================== CHAPTER 1: NOMENCLATURE ====================== -->
+<div id="page-ch1" class="chapter-page">
+<div class="section">
+  <button class="back-btn" onclick="showPage('home')">&#8592; Back to Chapters</button>
+
+  <div class="chapter-hero">
+    <span class="level-badge">Chapter 01 - Grade 10</span>
+    <h2>Chemical Nomenclature</h2>
+    <p>Nomenclature is simply the naming system for chemicals. Every compound has a unique name that tells you exactly what atoms are in it and how many. This chapter teaches you how to read and write those names fluently.</p>
+  </div>
+
+  <div class="chapter-progress">
+    <span class="chapter-progress-label">Chapter Progress</span>
+    <div class="chapter-progress-bar-wrap"><div class="chapter-progress-bar" style="width:0%" id="ch1-progress"></div></div>
+    <span class="chapter-progress-pct" id="ch1-pct">0%</span>
+  </div>
+
+  <!-- LESSON 1 -->
+  <div class="lesson" id="ch1-l1">
+    <div class="lesson-title">1.1 Why Do We Need a Naming System?</div>
+    <div class="lesson-body">
+      <p>Imagine if every person who discovered a chemical could name it whatever they wanted. We would have thousands of different names for the same compound. In the early days of chemistry, this is exactly what happened. Water was called aqua, hydrogen dioxide, and oxygen hydride by different people.</p>
+      <p>To fix this chaos, the <strong>International Union of Pure and Applied Chemistry (IUPAC)</strong> created a universal naming system. Today, every chemical gets one official name that chemists anywhere in the world can understand instantly.</p>
+      <div class="info-box tip">
+        <div class="info-box-title">Key Insight</div>
+        <p>The name of a chemical compound tells you <strong>which elements it contains</strong> and in <strong>what ratio</strong>. Once you know the rules, you can decode any compound name.</p>
+      </div>
+      <p>There are two major families of compounds you need to name differently:</p>
+      <ul style="padding-left:1.5rem; color: var(--text-dim); margin-bottom:1rem;">
+        <li style="margin-bottom:0.4rem"><strong style="color:var(--white)">Ionic compounds</strong> - formed when a metal gives electrons to a nonmetal (e.g. table salt, NaCl)</li>
+        <li><strong style="color:var(--white)">Covalent (molecular) compounds</strong> - formed when two nonmetals share electrons (e.g. carbon dioxide, CO2)</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- LESSON 2 -->
+  <div class="lesson" id="ch1-l2">
+    <div class="lesson-title">1.2 Greek Prefixes: The Foundation of Covalent Naming</div>
+    <div class="lesson-body">
+      <p>When naming <strong>covalent compounds</strong> (compounds made entirely of nonmetals), you must specify exactly how many of each atom there are. You do this using <em>Greek numerical prefixes</em>.</p>
+      <p>These prefixes are the same ones used in everyday words. A <strong>pentagon</strong> has 5 sides (penta = 5). An <strong>octopus</strong> has 8 legs (octo = 8). A <strong>bicycle</strong> has 2 wheels (bi = 2).</p>
+
+      <div class="rule-grid">
+        <div class="rule-card"><div class="prefix">mono-</div><div class="meaning">1 atom</div><div class="example">CO = carbon monoxide</div></div>
+        <div class="rule-card"><div class="prefix">di-</div><div class="meaning">2 atoms</div><div class="example">CO2 = carbon dioxide</div></div>
+        <div class="rule-card"><div class="prefix">tri-</div><div class="meaning">3 atoms</div><div class="example">PCl3 = phosphorus trichloride</div></div>
+        <div class="rule-card"><div class="prefix">tetra-</div><div class="meaning">4 atoms</div><div class="example">CCl4 = carbon tetrachloride</div></div>
+        <div class="rule-card"><div class="prefix">penta-</div><div class="meaning">5 atoms</div><div class="example">PCl5 = phosphorus pentachloride</div></div>
+        <div class="rule-card"><div class="prefix">hexa-</div><div class="meaning">6 atoms</div><div class="example">SF6 = sulfur hexafluoride</div></div>
+        <div class="rule-card"><div class="prefix">hepta-</div><div class="meaning">7 atoms</div><div class="example">IF7 = iodine heptafluoride</div></div>
+        <div class="rule-card"><div class="prefix">octa-</div><div class="meaning">8 atoms</div><div class="example">S8 (common form of sulfur)</div></div>
+        <div class="rule-card"><div class="prefix">nona-</div><div class="meaning">9 atoms</div><div class="example">used in organic chains</div></div>
+        <div class="rule-card"><div class="prefix">deca-</div><div class="meaning">10 atoms</div><div class="example">used in organic chains</div></div>
+      </div>
+
+      <div class="info-box warning">
+        <div class="info-box-title">Watch Out</div>
+        <p><strong>Vowel dropping rule:</strong> When the prefix ends in a vowel (mono, di, tetra, hexa...) and the element name begins with a vowel, you drop the final vowel of the prefix to make it easier to say.</p>
+        <ul>
+          <li>tetra + oxide = <strong>tetroxide</strong> (not tetraoxide)</li>
+          <li>mono + oxide = <strong>monoxide</strong> (not monooxide)</li>
+          <li>di + oxide = <strong>dioxide</strong> (not dioxide - d ends in consonant so no drop needed)</li>
+        </ul>
+      </div>
+
+      <div class="info-box note">
+        <div class="info-box-title">Special Rule: Mono</div>
+        <p>The prefix <strong>mono</strong> is NEVER used on the first element. You only use it on the second element if needed. So CO2 is carbon dioxide, not monocarbon dioxide. But CO is carbon monoxide (the second element gets mono to show there is only one oxygen).</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- LESSON 3 -->
+  <div class="lesson" id="ch1-l3">
+    <div class="lesson-title">1.3 Naming Covalent Compounds Step by Step</div>
+    <div class="lesson-body">
+      <p>Covalent compounds are named using a simple set of rules. Follow these steps every time:</p>
+
+      <div class="steps">
+        <div class="step"><div class="step-num">1</div><div class="step-content"><h4>Name the first element</h4><p>Write the full element name. Do NOT add a prefix if there is only one atom of the first element. Example: N in N2O4 - you write "di" because there are two.</p></div></div>
+        <div class="step"><div class="step-num">2</div><div class="step-content"><h4>Add the Greek prefix to the first element</h4><p>If there is more than one atom of the first element, add the correct Greek prefix. If there is only one, skip the prefix entirely.</p></div></div>
+        <div class="step"><div class="step-num">3</div><div class="step-content"><h4>Name the second element with the "-ide" ending</h4><p>The second element always gets an "-ide" suffix and a prefix. Oxygen becomes "oxide", chlorine becomes "chloride", nitrogen becomes "nitride", sulfur becomes "sulfide".</p></div></div>
+        <div class="step"><div class="step-num">4</div><div class="step-content"><h4>Add the Greek prefix to the second element</h4><p>Always add a prefix to the second element showing how many atoms there are, including mono if there is only one.</p></div></div>
+      </div>
+
+      <div class="info-box example">
+        <div class="info-box-title">Worked Examples</div>
+        <ul>
+          <li><strong>N2O4</strong> - 2 nitrogen atoms + 4 oxygen atoms = <em>dinitrogen tetroxide</em></li>
+          <li><strong>CO2</strong> - 1 carbon (no prefix) + 2 oxygen atoms = <em>carbon dioxide</em></li>
+          <li><strong>SO3</strong> - 1 sulfur (no prefix) + 3 oxygen atoms = <em>sulfur trioxide</em></li>
+          <li><strong>P4O10</strong> - 4 phosphorus + 10 oxygen atoms = <em>tetraphosphorus decoxide</em></li>
+          <li><strong>CCl4</strong> - 1 carbon + 4 chlorine = <em>carbon tetrachloride</em></li>
+          <li><strong>N2O</strong> - 2 nitrogen + 1 oxygen = <em>dinitrogen monoxide</em> (laughing gas)</li>
+        </ul>
+      </div>
+
+      <!-- Interactive Naming Tool -->
+      <div class="naming-tool">
+        <h4>Interactive Compound Namer</h4>
+        <p style="color:var(--text-dim); font-size:0.9rem; margin-bottom:1rem;">Select two elements and their counts to see the correct covalent compound name.</p>
+        <div class="naming-tool-row">
+          <select class="naming-select" id="elem1-count" onchange="updateCovalentName()">
+            <option value="1">1</option><option value="2">2</option><option value="3">3</option>
+            <option value="4">4</option><option value="5">5</option><option value="6">6</option>
+          </select>
+          <select class="naming-select" id="elem1" onchange="updateCovalentName()">
+            <option value="carbon">Carbon</option><option value="nitrogen">Nitrogen</option>
+            <option value="sulfur">Sulfur</option><option value="phosphorus">Phosphorus</option>
+            <option value="silicon">Silicon</option>
+          </select>
+          <select class="naming-select" id="elem2-count" onchange="updateCovalentName()">
+            <option value="1">1</option><option value="2">2</option><option value="3">3</option>
+            <option value="4">4</option><option value="5">5</option><option value="6">6</option>
+          </select>
+          <select class="naming-select" id="elem2" onchange="updateCovalentName()">
+            <option value="oxygen">Oxygen</option><option value="chlorine">Chlorine</option>
+            <option value="fluorine">Fluorine</option><option value="bromine">Bromine</option>
+          </select>
+        </div>
+        <div class="naming-result">
+          <div class="naming-result-label">Compound Name</div>
+          <span id="covalent-name-result">carbon monoxide</span>
+        </div>
+        <div class="naming-result" style="margin-top:0.5rem;">
+          <div class="naming-result-label">Chemical Formula</div>
+          <span id="covalent-formula-result">CO</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LESSON 4 -->
+  <div class="lesson" id="ch1-l4">
+    <div class="lesson-title">1.4 Naming Ionic Compounds</div>
+    <div class="lesson-body">
+      <p>Ionic compounds are made when a <strong>metal</strong> loses electrons to a <strong>nonmetal</strong>. The metal becomes a positively charged ion called a <em>cation</em>, and the nonmetal becomes a negatively charged ion called an <em>anion</em>.</p>
+      <p>The key difference from covalent naming is that you do NOT use Greek prefixes. Instead, the formula is always understood from the charges, so the ratio is implied. You just name the metal first, then the nonmetal with "-ide".</p>
+
+      <div class="info-box tip">
+        <div class="info-box-title">Simple Rule for Ionic Compounds</div>
+        <ul>
+          <li>Name the <strong>metal</strong> (cation) first, exactly as its element name</li>
+          <li>Name the <strong>nonmetal</strong> (anion) second, changing the ending to <strong>-ide</strong></li>
+          <li>No Greek prefixes - EVER for simple ionic compounds</li>
+        </ul>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Formula</th><th>Metal Ion</th><th>Nonmetal Ion</th><th>Name</th></tr></thead>
+          <tbody>
+            <tr><td class="formula-cell">NaCl</td><td>Na+ (sodium)</td><td>Cl- (chloride)</td><td>Sodium chloride</td></tr>
+            <tr><td class="formula-cell">MgO</td><td>Mg2+ (magnesium)</td><td>O2- (oxide)</td><td>Magnesium oxide</td></tr>
+            <tr><td class="formula-cell">CaF2</td><td>Ca2+ (calcium)</td><td>F- (fluoride)</td><td>Calcium fluoride</td></tr>
+            <tr><td class="formula-cell">Al2O3</td><td>Al3+ (aluminum)</td><td>O2- (oxide)</td><td>Aluminum oxide</td></tr>
+            <tr><td class="formula-cell">K2S</td><td>K+ (potassium)</td><td>S2- (sulfide)</td><td>Potassium sulfide</td></tr>
+            <tr><td class="formula-cell">Li3N</td><td>Li+ (lithium)</td><td>N3- (nitride)</td><td>Lithium nitride</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>Notice that <strong>NaCl</strong> is not called "sodium monochloride" - no prefixes in ionic naming. The formula already tells you the ratio (determined by charges balancing to zero).</p>
+
+      <div class="info-box note">
+        <div class="info-box-title">Transition Metals - Roman Numerals</div>
+        <p>Many transition metals (Fe, Cu, Pb, Sn, etc.) can form ions with different charges. To specify which ion is used, add a <strong>Roman numeral</strong> in parentheses after the metal name:</p>
+        <ul>
+          <li>FeCl2 = Iron(II) chloride - iron has a 2+ charge here</li>
+          <li>FeCl3 = Iron(III) chloride - iron has a 3+ charge here</li>
+          <li>CuO = Copper(II) oxide</li>
+          <li>Cu2O = Copper(I) oxide</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- LESSON 5 -->
+  <div class="lesson" id="ch1-l5">
+    <div class="lesson-title">1.5 Polyatomic Ions You Must Know</div>
+    <div class="lesson-body">
+      <p>A <em>polyatomic ion</em> is a group of atoms that together carry a net electric charge. They act as a single unit in formulas. You need to <strong>memorize the common ones</strong> - there is no shortcut here.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Ion Name</th><th>Formula</th><th>Charge</th><th>Example Compound</th></tr></thead>
+          <tbody>
+            <tr><td>Hydroxide</td><td class="formula-cell">OH-</td><td>-1</td><td>NaOH (sodium hydroxide)</td></tr>
+            <tr><td>Nitrate</td><td class="formula-cell">NO3-</td><td>-1</td><td>KNO3 (potassium nitrate)</td></tr>
+            <tr><td>Nitrite</td><td class="formula-cell">NO2-</td><td>-1</td><td>NaNO2 (sodium nitrite)</td></tr>
+            <tr><td>Sulfate</td><td class="formula-cell">SO42-</td><td>-2</td><td>CaSO4 (calcium sulfate)</td></tr>
+            <tr><td>Sulfite</td><td class="formula-cell">SO32-</td><td>-2</td><td>Na2SO3 (sodium sulfite)</td></tr>
+            <tr><td>Carbonate</td><td class="formula-cell">CO32-</td><td>-2</td><td>CaCO3 (calcium carbonate)</td></tr>
+            <tr><td>Phosphate</td><td class="formula-cell">PO43-</td><td>-3</td><td>Ca3(PO4)2 (calcium phosphate)</td></tr>
+            <tr><td>Ammonium</td><td class="formula-cell">NH4+</td><td>+1</td><td>NH4Cl (ammonium chloride)</td></tr>
+            <tr><td>Acetate</td><td class="formula-cell">CH3COO-</td><td>-1</td><td>NaCH3COO (sodium acetate)</td></tr>
+            <tr><td>Permanganate</td><td class="formula-cell">MnO4-</td><td>-1</td><td>KMnO4 (potassium permanganate)</td></tr>
+            <tr><td>Chromate</td><td class="formula-cell">CrO42-</td><td>-2</td><td>K2CrO4 (potassium chromate)</td></tr>
+            <tr><td>Dichromate</td><td class="formula-cell">Cr2O72-</td><td>-2</td><td>K2Cr2O7 (potassium dichromate)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="info-box tip">
+        <div class="info-box-title">Memory Trick: -ate vs -ite</div>
+        <p>When an element forms two oxyanions (oxygen-containing anions), the one with <strong>MORE oxygen</strong> gets the <strong>-ate</strong> ending, and the one with <strong>LESS oxygen</strong> gets the <strong>-ite</strong> ending. For example: <strong>sulfate</strong> = SO4 2- (4 oxygens), <strong>sulfite</strong> = SO3 2- (3 oxygens).</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- LESSON 6 -->
+  <div class="lesson" id="ch1-l6">
+    <div class="lesson-title">1.6 Naming Acids</div>
+    <div class="lesson-body">
+      <p>An acid is a compound that, when dissolved in water, releases hydrogen ions (H+). There is a systematic way to name acids based on what anion they contain.</p>
+
+      <p><strong>Rule 1 - Binary acids</strong> (H + one other nonmetal, no oxygen): Start with "hydro-", use the element root, end with "-ic acid".</p>
+      <div class="formula-box"><span class="formula-label">Pattern</span>hydro[element root]ic acid</div>
+      <div class="info-box example">
+        <div class="info-box-title">Examples</div>
+        <ul>
+          <li>HCl (aq) = <strong>hydrochloric acid</strong></li>
+          <li>HBr (aq) = <strong>hydrobromic acid</strong></li>
+          <li>HF (aq) = <strong>hydrofluoric acid</strong></li>
+          <li>H2S (aq) = <strong>hydrosulfuric acid</strong></li>
+        </ul>
+      </div>
+
+      <p><strong>Rule 2 - Oxyacids</strong> (contain oxygen): The name depends on the anion inside.</p>
+      <ul style="padding-left:1.5rem; color:var(--text-dim); margin-bottom:1rem;">
+        <li style="margin-bottom:0.4rem">If the anion ends in <strong>-ate</strong>, the acid ends in <strong>-ic acid</strong></li>
+        <li>If the anion ends in <strong>-ite</strong>, the acid ends in <strong>-ous acid</strong></li>
+      </ul>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Anion</th><th>Acid Formula</th><th>Acid Name</th></tr></thead>
+          <tbody>
+            <tr><td>Nitrate (NO3-)</td><td class="formula-cell">HNO3</td><td>Nitric acid</td></tr>
+            <tr><td>Nitrite (NO2-)</td><td class="formula-cell">HNO2</td><td>Nitrous acid</td></tr>
+            <tr><td>Sulfate (SO42-)</td><td class="formula-cell">H2SO4</td><td>Sulfuric acid</td></tr>
+            <tr><td>Sulfite (SO32-)</td><td class="formula-cell">H2SO3</td><td>Sulfurous acid</td></tr>
+            <tr><td>Phosphate (PO43-)</td><td class="formula-cell">H3PO4</td><td>Phosphoric acid</td></tr>
+            <tr><td>Carbonate (CO32-)</td><td class="formula-cell">H2CO3</td><td>Carbonic acid</td></tr>
+            <tr><td>Acetate (CH3COO-)</td><td class="formula-cell">CH3COOH</td><td>Acetic acid</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUIZ 1 -->
+  <div class="quiz-section" id="quiz-ch1">
+    <div class="quiz-header">
+      <h3>Chapter 1 Quiz - Chemical Nomenclature</h3>
+      <p>Test your knowledge of naming compounds. Select the best answer for each question.</p>
+    </div>
+
+    <div class="quiz-question" id="q1-1">
+      <div class="quiz-question-text">1. What is the correct name for the compound N2O5?</div>
+      <div class="quiz-options">
+        <div class="quiz-option" onclick="selectOption(this,'q1-1','A')"><span class="opt-letter">A</span>Nitrogen pentaoxide</div>
+        <div class="quiz-option" onclick="selectOption(this,'q1-1','B')"><span class="opt-letter">B</span>Dinitrogen pentoxide</div>
+        <div class="quiz-option" onclick="selectOption(this,'q1-1','C')"><span class="opt-letter">C</span>Nitrogen(V) oxide</div>
+        <div class="quiz-option" onclick="selectOption(this,'q1-1','D')"><span class="opt-letter">D</span>Dinitrogen pentaoxide</div>
+      </div>
+      <div class="quiz-feedback" id="fb-q1-1"></div>
+    </div>
+
+    <div class="quiz-question" id="q1-2">
+      <div class="quiz-question-text">2. What is the formula for iron(III) oxide?</div>
+      <div class="quiz-options">
+        <div class="quiz-option" onclick="selectOption(this,'q1-2','A')"><span class="opt-letter">A</span>FeO</div>
+        <div class="quiz-option" onclick="selectOption(this,'q1-2','B')"><span class="opt-letter">B</span>Fe2O3</div>
+        <div class="quiz-option" onclick="selectOption(this,'q1-2','C')"><span class="opt-letter">C</span>Fe3O2</div>
+        <div class="quiz-option" onclick="selectOption(this,'q1-2','D')"><span class="opt-letter">D</span>FeO3</div>
+      </div>
+      <div class="quiz-feedback" id="fb-q1-2"></div>
+    </div>
+
+    <div class="quiz-question" id="q1-3">
+      <div class="quiz-question-text">3. Which acid is formed when the nitrate ion (NO3-) combines with hydrogen?</div>
+      <div class="quiz-options">
+        <div class="quiz-option" onclick="selectOption(this,'q1-3','A')"><span class="opt-letter">A</span>Hydronitic acid</div>
+        <div class="quiz-option" onclick="selectOption(this,'q1-3','B')"><span class="opt-letter">B</span>Nitrous acid</div>
+        <div class="quiz-option" onclick="selectOption(this,'q1-3','C')"><span class="opt-letter">C</span>Nitric acid</div>
+        <div class="quiz-option" onclick="selectOption(this,'q1-3','D')"><span class="opt-letter">D</span>Hydronitric acid</div>
+      </div>
+      <div class="quiz-feedback" id="fb-q1-3"></div>
+    </div>
+
+    <div class="quiz-question" id="q1-4">
+      <div class="quiz-question-text">4. What does the prefix "tetra-" indicate in a compound name?</div>
+      <div class="quiz-options">
+        <div class="quiz-option" onclick="selectOption(this,'q1-4','A')"><span class="opt-letter">A</span>3 atoms</div>
+        <div class="quiz-option" onclick="selectOption(this,'q1-4','B')"><span class="opt-letter">B</span>4 atoms</div>
+        <div class="quiz-option" onclick="selectOption(this,'q1-4','C')"><span class="opt-letter">C</span>5 atoms</div>
+        <div class="quiz-option" onclick="selectOption(this,'q1-4','D')"><span class="opt-letter">D</span>2 atoms</div>
+      </div>
+      <div class="quiz-feedback" id="fb-q1-4"></div>
+    </div>
+
+    <div class="quiz-question" id="q1-5">
+      <div class="quiz-question-text">5. The compound HCl dissolved in water is called:</div>
+      <div class="quiz-options">
+        <div class="quiz-option" onclick="selectOption(this,'q1-5','A')"><span class="opt-letter">A</span>Chloric acid</div>
+        <div class="quiz-option" onclick="selectOption(this,'q1-5','B')"><span class="opt-letter">B</span>Hydrogen chloride acid</div>
+        <div class="quiz-option" onclick="selectOption(this,'q1-5','C')"><span class="opt-letter">C</span>Hydrochloric acid</div>
+        <div class="quiz-option" onclick="selectOption(this,'q1-5','D')"><span class="opt-letter">D</span>Chloride acid</div>
+      </div>
+      <div class="quiz-feedback" id="fb-q1-5"></div>
+    </div>
+
+    <button class="quiz-submit" onclick="submitQuiz('ch1', {'q1-1':'B','q1-2':'B','q1-3':'C','q1-4':'B','q1-5':'C'}, {'q1-1':'Correct! N2O5 = di(2)nitrogen pent(5)oxide. The vowel drop rule: penta + oxide = pentoxide.','q1-2':'Correct! Iron(III) means Fe has a 3+ charge. To balance, we need 2 Fe atoms (total 6+) and 3 oxygen atoms (total 6-).','q1-3':'Correct! The -ate anion (nitrate) gives an -ic acid, so HNO3 = nitric acid.','q1-4':'Correct! Tetra = 4. Think of a tetrahedron (4 faces) or tetrameter (4 feet of verse).','q1-5':'Correct! Binary acid: hydro + chlor + ic acid = hydrochloric acid.'})">Submit Quiz</button>
+    <div class="quiz-score" id="score-ch1">
+      <div class="quiz-score-num" id="score-ch1-num">0/5</div>
+      <div class="quiz-score-label">Quiz Complete. Review any wrong answers above.</div>
+    </div>
+  </div>
+
+  <div class="chapter-nav-btns">
+    <button class="chapter-nav-btn" onclick="showPage('home')">&#8592; All Chapters</button>
+    <button class="chapter-nav-btn" onclick="showPage('ch2')">Atomic Theory &#8594;</button>
+  </div>
+</div>
+</div>
+
+<!-- ====================== CHAPTER 2: ATOMIC THEORY ====================== -->
+<div id="page-ch2" class="chapter-page">
+<div class="section">
+  <button class="back-btn" onclick="showPage('home')">&#8592; Back to Chapters</button>
+
+  <div class="chapter-hero">
+    <span class="level-badge">Chapter 02 - Grade 10-11</span>
+    <h2>Atomic Theory and Structure</h2>
+    <p>The atom is the building block of everything. Understanding how atoms are structured - and why they behave the way they do - is the foundation for all of chemistry. This chapter takes you from the first atomic models right through to quantum mechanics.</p>
+  </div>
+
+  <div class="lesson" id="ch2-l1">
+    <div class="lesson-title">2.1 The History of Atomic Theory</div>
+    <div class="lesson-body">
+      <p>Our understanding of the atom did not appear overnight. It developed over centuries as scientists made better and better experiments. Each new discovery forced the old model to be thrown out and replaced.</p>
+
+      <div class="steps">
+        <div class="step"><div class="step-num">1</div><div class="step-content"><h4>Dalton (1803) - Billiard Ball Model</h4><p>John Dalton proposed that all matter is made of tiny, indivisible spheres called atoms. Different elements have atoms of different mass. Atoms of the same element are identical. Atoms combine in fixed ratios to form compounds. This was a huge step forward but completely wrong about atoms being indivisible.</p></div></div>
+        <div class="step"><div class="step-num">2</div><div class="step-content"><h4>Thomson (1897) - Plum Pudding Model</h4><p>J.J. Thomson discovered the electron using cathode ray tubes. He showed atoms contain negative particles (electrons). He proposed the "plum pudding" model: a ball of positive charge with electrons embedded in it like raisins in a pudding.</p></div></div>
+        <div class="step"><div class="step-num">3</div><div class="step-content"><h4>Rutherford (1911) - Nuclear Model</h4><p>Ernest Rutherford fired alpha particles at gold foil. He expected them to pass straight through (Thomson model). Instead, some bounced back. Conclusion: atoms are mostly empty space with a tiny, dense, positive nucleus at the center, and electrons orbiting around it like planets.</p></div></div>
+        <div class="step"><div class="step-num">4</div><div class="step-content"><h4>Bohr (1913) - Planetary Model</h4><p>Niels Bohr added the idea of fixed energy levels (shells). Electrons orbit the nucleus only at specific distances. When an electron jumps between levels, it absorbs or emits a photon of light with a specific energy. This explained the hydrogen emission spectrum perfectly.</p></div></div>
+        <div class="step"><div class="step-num">5</div><div class="step-content"><h4>Quantum Mechanical Model (1926+)</h4><p>Schrodinger, Heisenberg, and others developed the modern model. Electrons do not orbit in defined paths - instead they exist in regions of probability called orbitals. We can only say where an electron is likely to be, never exactly where it is (Heisenberg's Uncertainty Principle).</p></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lesson" id="ch2-l2">
+    <div class="lesson-title">2.2 Subatomic Particles</div>
+    <div class="lesson-body">
+      <p>Every atom is made of three fundamental particles. The number and arrangement of these particles defines every element and every version of every element.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Particle</th><th>Symbol</th><th>Charge</th><th>Mass (amu)</th><th>Location</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Proton</strong></td><td class="formula-cell">p+</td><td>+1</td><td>1.0073</td><td>Inside the nucleus</td></tr>
+            <tr><td><strong>Neutron</strong></td><td class="formula-cell">n0</td><td>0 (neutral)</td><td>1.0087</td><td>Inside the nucleus</td></tr>
+            <tr><td><strong>Electron</strong></td><td class="formula-cell">e-</td><td>-1</td><td>0.000549</td><td>Outside nucleus (orbitals)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="info-box tip">
+        <div class="info-box-title">Key Numbers</div>
+        <ul>
+          <li><strong>Atomic Number (Z)</strong> = number of protons. This uniquely identifies the element. Carbon always has 6 protons. Oxygen always has 8.</li>
+          <li><strong>Mass Number (A)</strong> = protons + neutrons. This gives the approximate atomic mass.</li>
+          <li><strong>Number of electrons</strong> = number of protons (in a neutral atom). Changing electrons makes ions.</li>
+        </ul>
+      </div>
+
+      <div class="formula-box">
+        <span class="formula-label">Calculating Neutrons</span>
+        Number of Neutrons = Mass Number (A) - Atomic Number (Z)
+      </div>
+
+      <div class="info-box example">
+        <div class="info-box-title">Example: Chlorine-35</div>
+        <p>Chlorine has atomic number Z = 17. The mass number of this isotope is 35.</p>
+        <ul>
+          <li>Protons = 17</li>
+          <li>Neutrons = 35 - 17 = 18</li>
+          <li>Electrons = 17 (neutral atom)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="lesson" id="ch2-l3">
+    <div class="lesson-title">2.3 Isotopes and Atomic Mass</div>
+    <div class="lesson-body">
+      <p><em>Isotopes</em> are atoms of the same element that have different numbers of neutrons. They have the same atomic number (same element) but different mass numbers.</p>
+      <p>For example, carbon has three natural isotopes:</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Isotope</th><th>Protons</th><th>Neutrons</th><th>Electrons</th><th>Abundance</th></tr></thead>
+          <tbody>
+            <tr><td>Carbon-12 (12C)</td><td>6</td><td>6</td><td>6</td><td>98.93%</td></tr>
+            <tr><td>Carbon-13 (13C)</td><td>6</td><td>7</td><td>6</td><td>1.07%</td></tr>
+            <tr><td>Carbon-14 (14C)</td><td>6</td><td>8</td><td>6</td><td>trace</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>The <strong>atomic mass</strong> on the periodic table is a <em>weighted average</em> of all naturally occurring isotopes.</p>
+      <div class="formula-box">
+        <span class="formula-label">Weighted Average Atomic Mass</span>
+        Atomic Mass = (mass1 x abundance1) + (mass2 x abundance2) + ...
+      </div>
+      <div class="info-box example">
+        <div class="info-box-title">Calculation: Chlorine's Atomic Mass</div>
+        <p>Chlorine-35 (34.97 amu) is 75.77% abundant. Chlorine-37 (36.97 amu) is 24.23% abundant.</p>
+        <p>Atomic Mass = (34.97 x 0.7577) + (36.97 x 0.2423) = 26.496 + 8.958 = <strong>35.45 amu</strong></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="lesson" id="ch2-l4">
+    <div class="lesson-title">2.4 Electron Configuration</div>
+    <div class="lesson-body">
+      <p>Electron configuration describes how electrons are arranged in an atom. They fill energy levels (shells) and subshells (orbitals) in a specific order.</p>
+
+      <div class="info-box note">
+        <div class="info-box-title">The Four Quantum Numbers</div>
+        <ul>
+          <li><strong>n</strong> (principal quantum number) - the shell number (1, 2, 3...). Higher n = further from nucleus = higher energy.</li>
+          <li><strong>l</strong> (angular momentum) - the subshell type: 0=s, 1=p, 2=d, 3=f</li>
+          <li><strong>ml</strong> (magnetic) - the specific orbital orientation</li>
+          <li><strong>ms</strong> (spin) - +1/2 or -1/2 (spin up or spin down)</li>
+        </ul>
+      </div>
+
+      <p>The subshells hold the following maximum electrons:</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Subshell</th><th>Orbitals</th><th>Max Electrons</th></tr></thead>
+          <tbody>
+            <tr><td>s</td><td>1</td><td>2</td></tr>
+            <tr><td>p</td><td>3</td><td>6</td></tr>
+            <tr><td>d</td><td>5</td><td>10</td></tr>
+            <tr><td>f</td><td>7</td><td>14</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>The <strong>Aufbau principle</strong> says electrons fill the lowest energy subshells first. The filling order is:</p>
+      <div class="formula-box">
+        <span class="formula-label">Filling Order</span>
+        1s, 2s, 2p, 3s, 3p, 4s, 3d, 4p, 5s, 4d, 5p, 6s, 4f, 5d, 6p, 7s, 5f, 6d, 7p
+      </div>
+
+      <div class="info-box example">
+        <div class="info-box-title">Examples</div>
+        <ul>
+          <li><strong>H</strong> (1 electron): 1s1</li>
+          <li><strong>C</strong> (6 electrons): 1s2 2s2 2p2</li>
+          <li><strong>Na</strong> (11 electrons): 1s2 2s2 2p6 3s1</li>
+          <li><strong>Fe</strong> (26 electrons): 1s2 2s2 2p6 3s2 3p6 4s2 3d6</li>
+          <li><strong>Cl-</strong> (18 electrons, gained 1): 1s2 2s2 2p6 3s2 3p6</li>
+        </ul>
+      </div>
+
+      <div class="info-box tip">
+        <div class="info-box-title">Hund's Rule and Pauli Exclusion</div>
+        <ul>
+          <li><strong>Pauli Exclusion Principle:</strong> No two electrons in the same atom can have the same four quantum numbers. This means each orbital holds a maximum of 2 electrons with opposite spins.</li>
+          <li><strong>Hund's Rule:</strong> In a subshell, electrons fill each orbital singly before doubling up. All single electrons in a subshell have parallel spins.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="lesson" id="ch2-l5">
+    <div class="lesson-title">2.5 Periodic Trends</div>
+    <div class="lesson-body">
+      <p>The periodic table is not just a list - it reveals deep patterns. As you move across a period or down a group, properties change predictably.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Property</th><th>Across a Period (Left to Right)</th><th>Down a Group (Top to Bottom)</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Atomic Radius</strong></td><td>Decreases (more protons pull electrons closer)</td><td>Increases (more electron shells)</td></tr>
+            <tr><td><strong>Ionization Energy</strong></td><td>Increases (harder to remove electrons)</td><td>Decreases (outer electrons further, easier to remove)</td></tr>
+            <tr><td><strong>Electronegativity</strong></td><td>Increases (more pull on shared electrons)</td><td>Decreases (less attraction)</td></tr>
+            <tr><td><strong>Electron Affinity</strong></td><td>Generally increases</td><td>Generally decreases</td></tr>
+            <tr><td><strong>Metallic Character</strong></td><td>Decreases</td><td>Increases</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="info-box tip">
+        <div class="info-box-title">The Most Electronegative Element</div>
+        <p>Fluorine (F) is the most electronegative element (3.98 on Pauling scale). It is in the top right of the periodic table. Electronegativity decreases as you go left and down.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUIZ 2 -->
+  <div class="quiz-section">
+    <div class="quiz-header">
+      <h3>Chapter 2 Quiz - Atomic Theory</h3>
+      <p>Select the best answer for each question.</p>
+    </div>
+
+    <div class="quiz-question" id="q2-1">
+      <div class="quiz-question-text">1. An atom of Phosphorus-31 has atomic number 15. How many neutrons does it have?</div>
+      <div class="quiz-options">
+        <div class="quiz-option" onclick="selectOption(this,'q2-1','A')"><span class="opt-letter">A</span>15</div>
+        <div class="quiz-option" onclick="selectOption(this,'q2-1','B')"><span class="opt-letter">B</span>16</div>
+        <div class="quiz-option" onclick="selectOption(this,'q2-1','C')"><span class="opt-letter">C</span>31</div>
+        <div class="quiz-option" onclick="selectOption(this,'q2-1','D')"><span class="opt-letter">D</span>46</div>
+      </div>
+      <div class="quiz-feedback" id="fb-q2-1"></div>
+    </div>
+
+    <div class="quiz-question" id="q2-2">
+      <div class="quiz-question-text">2. What is the electron configuration of Oxygen (atomic number 8)?</div>
+      <div class="quiz-options">
+        <div class="quiz-option" onclick="selectOption(this,'q2-2','A')"><span class="opt-letter">A</span>1s2 2s2 2p4</div>
+        <div class="quiz-option" onclick="selectOption(this,'q2-2','B')"><span class="opt-letter">B</span>1s2 2s4 2p2</div>
+        <div class="quiz-option" onclick="selectOption(this,'q2-2','C')"><span class="opt-letter">C</span>1s2 2s2 2p6</div>
+        <div class="quiz-option" onclick="selectOption(this,'q2-2','D')"><span class="opt-letter">D</span>2s2 2p6</div>
+      </div>
+      <div class="quiz-feedback" id="fb-q2-2"></div>
+    </div>
+
+    <div class="quiz-question" id="q2-3">
+      <div class="quiz-question-text">3. Which scientist discovered the nucleus through the gold foil experiment?</div>
+      <div class="quiz-options">
+        <div class="quiz-option" onclick="selectOption(this,'q2-3','A')"><span class="opt-letter">A</span>Niels Bohr</div>
+        <div class="quiz-option" onclick="selectOption(this,'q2-3','B')"><span class="opt-letter">B</span>J.J. Thomson</div>
+        <div class="quiz-option" onclick="selectOption(this,'q2-3','C')"><span class="opt-letter">C</span>Ernest Rutherford</div>
+        <div class="quiz-option" onclick="selectOption(this,'q2-3','D')"><span class="opt-letter">D</span>John Dalton</div>
+      </div>
+      <div class="quiz-feedback" id="fb-q2-3"></div>
+    </div>
+
+    <div class="quiz-question" id="q2-4">
+      <div class="quiz-question-text">4. As you move across a period from left to right, what happens to atomic radius?</div>
+      <div class="quiz-options">
+        <div class="quiz-option" onclick="selectOption(this,'q2-4','A')"><span class="opt-letter">A</span>It increases</div>
+        <div class="quiz-option" onclick="selectOption(this,'q2-4','B')"><span class="opt-letter">B</span>It stays the same</div>
+        <div class="quiz-option" onclick="selectOption(this,'q2-4','C')"><span class="opt-letter">C</span>It decreases</div>
+        <div class="quiz-option" onclick="selectOption(this,'q2-4','D')"><span class="opt-letter">D</span>It first increases then decreases</div>
+      </div>
+      <div class="quiz-feedback" id="fb-q2-4"></div>
+    </div>
+
+    <button class="quiz-submit" onclick="submitQuiz('ch2', {'q2-1':'B','q2-2':'A','q2-3':'C','q2-4':'C'}, {'q2-1':'Correct! Neutrons = Mass Number - Atomic Number = 31 - 15 = 16.','q2-2':'Correct! Oxygen has 8 electrons. Fill: 1s2 (2 e), then 2s2 (4 e), then 2p4 (8 e total). So 1s2 2s2 2p4.','q2-3':'Correct! Rutherford fired alpha particles at gold foil and some bounced back, proving a dense nucleus exists.','q2-4':'Correct! More protons means greater nuclear charge, pulling electrons closer and shrinking the atom.'})">Submit Quiz</button>
+    <div class="quiz-score" id="score-ch2">
+      <div class="quiz-score-num" id="score-ch2-num">0/4</div>
+      <div class="quiz-score-label">Quiz Complete.</div>
+    </div>
+  </div>
+
+  <div class="chapter-nav-btns">
+    <button class="chapter-nav-btn" onclick="showPage('ch1')">&#8592; Nomenclature</button>
+    <button class="chapter-nav-btn" onclick="showPage('ch3')">Chemical Bonding &#8594;</button>
+  </div>
+</div>
+</div>
+
+<!-- ====================== CHAPTER 3: BONDING ====================== -->
+<div id="page-ch3" class="chapter-page">
+<div class="section">
+  <button class="back-btn" onclick="showPage('home')">&#8592; Back to Chapters</button>
+  <div class="chapter-hero">
+    <span class="level-badge">Chapter 03 - Grade 10-11</span>
+    <h2>Chemical Bonding</h2>
+    <p>Atoms bond together to achieve a more stable, lower-energy arrangement. Understanding why and how atoms bond explains the shape, properties, and behavior of every molecule you will ever encounter.</p>
+  </div>
+
+  <div class="lesson">
+    <div class="lesson-title">3.1 Why Do Atoms Bond?</div>
+    <div class="lesson-body">
+      <p>Atoms form bonds because bonded states are lower in energy than isolated atoms. The <em>noble gases</em> (Group 18: He, Ne, Ar, Kr, Xe) are famously unreactive because they already have a full outer shell of electrons - they are already at a low-energy state.</p>
+      <p>Every other element wants to achieve a configuration like a noble gas. This drive is called the <strong>octet rule</strong>: atoms gain, lose, or share electrons to achieve 8 electrons in their outer shell (with hydrogen being an exception, aiming for 2).</p>
+      <div class="info-box tip">
+        <div class="info-box-title">The Octet Rule</div>
+        <p>Most main-group elements are most stable when they have <strong>8 electrons in their valence (outer) shell</strong>. They achieve this by forming bonds. There are exceptions (H, He, B, and elements in periods 3+ which can expand their octet).</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="lesson">
+    <div class="lesson-title">3.2 Ionic Bonding</div>
+    <div class="lesson-body">
+      <p>An <em>ionic bond</em> forms when one atom completely <strong>transfers electrons</strong> to another. This happens between metals and nonmetals. The metal loses electrons (becoming a positive cation) and the nonmetal gains them (becoming a negative anion). The opposite charges attract and hold the ions together.</p>
+
+      <div class="info-box example">
+        <div class="info-box-title">Sodium Chloride (NaCl)</div>
+        <p>Sodium (Na) has 1 valence electron. It loses it to become Na+ with a full outer shell (like neon).</p>
+        <p>Chlorine (Cl) has 7 valence electrons. It gains 1 to become Cl- with a full outer shell (like argon).</p>
+        <p>Na+ and Cl- attract each other. The ionic bond forms.</p>
+      </div>
+
+      <p><strong>Properties of ionic compounds:</strong></p>
+      <ul style="padding-left:1.5rem; color:var(--text-dim); margin-bottom:1rem;">
+        <li style="margin-bottom:0.4rem">High melting and boiling points (strong electrostatic forces)</li>
+        <li style="margin-bottom:0.4rem">Conduct electricity when dissolved in water or melted (ions are free to move)</li>
+        <li style="margin-bottom:0.4rem">Form crystal lattice structures</li>
+        <li style="margin-bottom:0.4rem">Usually brittle - striking shifts like charges together and causes repulsion</li>
+        <li>Often soluble in water (polar solvent)</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="lesson">
+    <div class="lesson-title">3.3 Covalent Bonding</div>
+    <div class="lesson-body">
+      <p>A <em>covalent bond</em> forms when two atoms <strong>share electrons</strong> rather than transferring them. This usually occurs between two nonmetals. Both atoms contribute electrons to the bond, and both benefit from the shared pair.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Bond Type</th><th>Shared Pairs</th><th>Example</th><th>Bond Strength</th></tr></thead>
+          <tbody>
+            <tr><td>Single bond</td><td>1 pair (2 electrons)</td><td>H-H (H2), H-Cl (HCl)</td><td>Weakest</td></tr>
+            <tr><td>Double bond</td><td>2 pairs (4 electrons)</td><td>O=O (O2), CO2</td><td>Medium</td></tr>
+            <tr><td>Triple bond</td><td>3 pairs (6 electrons)</td><td>N≡N (N2), CO</td><td>Strongest</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p><strong>Polar vs Nonpolar Covalent Bonds:</strong></p>
+      <p>When two identical atoms share electrons (e.g., H2, O2), the electrons are shared equally - this is a <em>nonpolar covalent bond</em>. When the atoms have different electronegativities, the more electronegative atom pulls the electrons closer to itself, creating a <em>polar covalent bond</em> with a partial negative charge on one end.</p>
+
+      <div class="formula-box">
+        <span class="formula-label">Electronegativity Difference and Bond Type</span>
+        0.0 - 0.4  =  Nonpolar covalent
+        0.4 - 1.7  =  Polar covalent
+        1.7+       =  Ionic
+      </div>
+    </div>
+  </div>
+
+  <div class="lesson">
+    <div class="lesson-title">3.4 Lewis Dot Structures</div>
+    <div class="lesson-body">
+      <p>A <em>Lewis dot structure</em> is a diagram showing how electrons are arranged in a molecule. Each dot represents a valence electron. Shared pairs become the bonds, and leftover pairs are called <em>lone pairs</em>.</p>
+
+      <div class="steps">
+        <div class="step"><div class="step-num">1</div><div class="step-content"><h4>Count total valence electrons</h4><p>Add up the valence electrons from all atoms. For anions, add extra electrons equal to the charge. For cations, subtract electrons.</p></div></div>
+        <div class="step"><div class="step-num">2</div><div class="step-content"><h4>Draw the skeleton structure</h4><p>Place the least electronegative atom in the center (except H, which always goes on the outside). Connect all atoms with single bonds.</p></div></div>
+        <div class="step"><div class="step-num">3</div><div class="step-content"><h4>Distribute remaining electrons</h4><p>Place remaining electrons as lone pairs on the outer atoms first, completing their octets. Then place any leftovers on the central atom.</p></div></div>
+        <div class="step"><div class="step-num">4</div><div class="step-content"><h4>Check octets and adjust</h4><p>If the central atom has fewer than 8 electrons, convert lone pairs on adjacent atoms into double or triple bonds until all octets are satisfied.</p></div></div>
+      </div>
+
+      <div class="info-box example">
+        <div class="info-box-title">Worked Example: CO2</div>
+        <p>Step 1: C has 4 valence e, each O has 6. Total = 4 + 6 + 6 = 16 valence electrons.</p>
+        <p>Step 2: C is in the center: O-C-O (2 single bonds used = 4 electrons, 12 remaining).</p>
+        <p>Step 3: Put 3 lone pairs on each O (6 each = 12 electrons used). All 16 are placed.</p>
+        <p>Step 4: C only has 4 electrons (2 bonds). Not an octet. Convert 1 lone pair from each O into a bond: O=C=O. Now C has 8 (two double bonds). Each O has 8 (1 double bond + 2 lone pairs). Done.</p>
+        <p>Final: <strong>O=C=O</strong> with 2 lone pairs on each oxygen.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="lesson">
+    <div class="lesson-title">3.5 VSEPR Theory and Molecular Geometry</div>
+    <div class="lesson-body">
+      <p>The <em>Valence Shell Electron Pair Repulsion (VSEPR)</em> theory says that electron pairs around a central atom repel each other and arrange themselves as far apart as possible. This determines the 3D shape of the molecule.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Bonding Pairs</th><th>Lone Pairs</th><th>Shape</th><th>Bond Angle</th><th>Example</th></tr></thead>
+          <tbody>
+            <tr><td>2</td><td>0</td><td>Linear</td><td>180</td><td>CO2, BeCl2</td></tr>
+            <tr><td>3</td><td>0</td><td>Trigonal planar</td><td>120</td><td>BF3, SO3</td></tr>
+            <tr><td>4</td><td>0</td><td>Tetrahedral</td><td>109.5</td><td>CH4, CCl4</td></tr>
+            <tr><td>3</td><td>1</td><td>Trigonal pyramidal</td><td>~107</td><td>NH3 (ammonia)</td></tr>
+            <tr><td>2</td><td>2</td><td>Bent / V-shaped</td><td>~104.5</td><td>H2O (water)</td></tr>
+            <tr><td>5</td><td>0</td><td>Trigonal bipyramidal</td><td>90/120</td><td>PCl5</td></tr>
+            <tr><td>6</td><td>0</td><td>Octahedral</td><td>90</td><td>SF6</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="info-box note">
+        <div class="info-box-title">Why Water is Bent</div>
+        <p>Water (H2O) has 2 bonding pairs and 2 lone pairs on oxygen. Lone pairs take up more space than bonding pairs, pushing the H-O-H bonds to a compressed angle of about 104.5 degrees instead of the ideal 109.5 for tetrahedral. This bent shape is why water is polar, and why it has such unusual properties (high boiling point, surface tension, etc.).</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="lesson">
+    <div class="lesson-title">3.6 Intermolecular Forces</div>
+    <div class="lesson-body">
+      <p>Intermolecular forces (IMFs) are the attractions <em>between molecules</em> (not within them). They determine boiling points, melting points, viscosity, and solubility. Stronger IMFs = higher boiling point.</p>
+
+      <div class="steps">
+        <div class="step"><div class="step-num">1</div><div class="step-content"><h4>London Dispersion Forces (LDF)</h4><p>Present in ALL molecules. Temporary dipoles formed by random electron movement attract neighboring molecules. Stronger in larger, heavier molecules with more electrons. LDFs are the only force in nonpolar molecules like I2 or noble gases.</p></div></div>
+        <div class="step"><div class="step-num">2</div><div class="step-content"><h4>Dipole-Dipole Forces</h4><p>Present in polar covalent molecules. The positive end of one polar molecule attracts the negative end of another. Stronger than LDFs for similar-sized molecules. Example: HCl</p></div></div>
+        <div class="step"><div class="step-num">3</div><div class="step-content"><h4>Hydrogen Bonding</h4><p>A special, very strong type of dipole-dipole that only occurs when H is bonded to N, O, or F (the most electronegative elements). The extremely polarized H-N, H-O, or H-F bond creates a very strong attraction to a lone pair on another N, O, or F. This is why water has a surprisingly high boiling point (100 C) for its small molecular mass.</p></div></div>
+        <div class="step"><div class="step-num">4</div><div class="step-content"><h4>Ion-Dipole Forces</h4><p>Occur between an ion and a polar molecule. Most important when ionic compounds dissolve in polar solvents like water. The water molecules surround and stabilize each ion.</p></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUIZ 3 -->
+  <div class="quiz-section">
+    <div class="quiz-header"><h3>Chapter 3 Quiz - Chemical Bonding</h3></div>
+
+    <div class="quiz-question" id="q3-1">
+      <div class="quiz-question-text">1. What type of bond forms between Na and Cl?</div>
+      <div class="quiz-options">
+        <div class="quiz-option" onclick="selectOption(this,'q3-1','A')"><span class="opt-letter">A</span>Nonpolar covalent</div>
+        <div class="quiz-option" onclick="selectOption(this,'q3-1','B')"><span class="opt-letter">B</span>Polar covalent</div>
+        <div class="quiz-option" onclick="selectOption(this,'q3-1','C')"><span class="opt-letter">C</span>Ionic</div>
+        <div class="quiz-option" onclick="selectOption(this,'q3-1','D')"><span class="opt-letter">D</span>Metallic</div>
+      </div>
+      <div class="quiz-feedback" id="fb-q3-1"></div>
+    </div>
+
+    <div class="quiz-question" id="q3-2">
+      <div class="quiz-question-text">2. What is the molecular geometry of water (H2O)?</div>
+      <div class="quiz-options">
+        <div class="quiz-option" onclick="selectOption(this,'q3-2','A')"><span class="opt-letter">A</span>Linear</div>
+        <div class="quiz-option" onclick="selectOption(this,'q3-2','B')"><span class="opt-letter">B</span>Tetrahedral</div>
+        <div class="quiz-option" onclick="selectOption(this,'q3-2','C')"><span class="opt-letter">C</span>Bent / V-shaped</div>
+        <div class="quiz-option" onclick="selectOption(this,'q3-2','D')"><span class="opt-letter">D</span>Trigonal planar</div>
+      </div>
+      <div class="quiz-feedback" id="fb-q3-2"></div>
+    </div>
+
+    <div class="quiz-question" id="q3-3">
+      <div class="quiz-question-text">3. Which type of intermolecular force is responsible for water's unusually high boiling point?</div>
+      <div class="quiz-options">
+        <div class="quiz-option" onclick="selectOption(this,'q3-3','A')"><span class="opt-letter">A</span>London dispersion</div>
+        <div class="quiz-option" onclick="selectOption(this,'q3-3','B')"><span class="opt-letter">B</span>Hydrogen bonding</div>
+        <div class="quiz-option" onclick="selectOption(this,'q3-3','C')"><span class="opt-letter">C</span>Dipole-dipole</div>
+        <div class="quiz-option" onclick="selectOption(this,'q3-3','D')"><span class="opt-letter">D</span>Ion-dipole</div>
+      </div>
+      <div class="quiz-feedback" id="fb-q3-3"></div>
+    </div>
+
+    <div class="quiz-question" id="q3-4">
+      <div class="quiz-question-text">4. A molecule with 4 bonding pairs and 0 lone pairs around the central atom has which geometry?</div>
+      <div class="quiz-options">
+        <div class="quiz-option" onclick="selectOption(this,'q3-4','A')"><span class="opt-letter">A</span>Square planar</div>
+        <div class="quiz-option" onclick="selectOption(this,'q3-4','B')"><span class="opt-letter">B</span>Trigonal pyramidal</div>
+        <div class="quiz-option" onclick="selectOption(this,'q3-4','C')"><span class="opt-letter">C</span>Tetrahedral</div>
+        <div class="quiz-option" onclick="selectOption(this,'q3-4','D')"><span class="opt-letter">D</span>Octahedral</div>
+      </div>
+      <div class="quiz-feedback" id="fb-q3-4"></div>
+    </div>
+
+    <button class="quiz-submit" onclick="submitQuiz('ch3',{'q3-1':'C','q3-2':'C','q3-3':'B','q3-4':'C'},{'q3-1':'Correct! Na is a metal, Cl is a nonmetal. Electronegativity difference is large (2.1), so the bond is ionic.','q3-2':'Correct! O has 2 bonding pairs and 2 lone pairs. VSEPR: lone pairs push bonding pairs together giving a bent shape.','q3-3':'Correct! H is bonded to O (highly electronegative), creating very strong hydrogen bonds between water molecules.','q3-4':'Correct! 4 bonding pairs, 0 lone pairs = perfect tetrahedral geometry, bond angles 109.5 degrees.'})">Submit Quiz</button>
+    <div class="quiz-score" id="score-ch3"><div class="quiz-score-num" id="score-ch3-num">0/4</div><div class="quiz-score-label">Quiz Complete.</div></div>
+  </div>
+
+  <div class="chapter-nav-btns">
+    <button class="chapter-nav-btn" onclick="showPage('ch2')">&#8592; Atomic Theory</button>
+    <button class="chapter-nav-btn" onclick="showPage('ch4')">Stoichiometry &#8594;</button>
+  </div>
+</div>
+</div>
+
+<!-- ====================== CHAPTER 4: STOICHIOMETRY ====================== -->
+<div id="page-ch4" class="chapter-page">
+<div class="section">
+  <button class="back-btn" onclick="showPage('home')">&#8592; Back to Chapters</button>
+  <div class="chapter-hero">
+    <span class="level-badge">Chapter 04 - Grade 11</span>
+    <h2>Stoichiometry and Chemical Reactions</h2>
+    <p>Stoichiometry is the mathematics of chemistry. It tells you exactly how much of each reactant you need and how much product you will get. It all starts with balancing chemical equations and understanding the mole.</p>
+  </div>
+
+  <div class="lesson">
+    <div class="lesson-title">4.1 The Mole Concept</div>
+    <div class="lesson-body">
+      <p>Atoms and molecules are incredibly tiny. A single atom of carbon weighs about 2 x 10-23 grams - far too small to weigh on any scale. Chemists needed a way to work with manageable quantities of atoms, so they defined the <em>mole</em>.</p>
+      <p>One mole is exactly <strong>6.022 x 10^23 particles</strong> (atoms, molecules, ions, etc.). This number is called <em>Avogadro's Number</em>. Why this specific number? Because one mole of carbon-12 atoms weighs exactly 12 grams - the atomic mass in grams.</p>
+
+      <div class="info-box tip">
+        <div class="info-box-title">Key Mole Relationships</div>
+        <ul>
+          <li><strong>1 mole</strong> = 6.022 x 10^23 particles (Avogadro's number)</li>
+          <li><strong>Molar mass</strong> = mass of 1 mole in grams = same number as atomic mass in amu</li>
+          <li><strong>1 mole of any gas at STP</strong> = 22.4 L (Standard Temperature and Pressure: 0 C, 1 atm)</li>
+        </ul>
+      </div>
+
+      <div class="formula-box">
+        <span class="formula-label">Mole Calculations</span>
+        moles = mass (g) / molar mass (g/mol)
+        moles = number of particles / 6.022 x 10^23
+        moles = volume of gas at STP (L) / 22.4
+      </div>
+
+      <!-- Mole Calculator -->
+      <div class="calc-tool">
+        <h4>Mole Calculator</h4>
+        <div class="calc-grid">
+          <div class="calc-field">
+            <label>Mass (grams)</label>
+            <input type="number" id="calc-mass" placeholder="e.g. 36" oninput="calcMoles()">
+          </div>
+          <div class="calc-field">
+            <label>Molar Mass (g/mol)</label>
+            <input type="number" id="calc-molar" placeholder="e.g. 18 for water" oninput="calcMoles()">
+          </div>
+        </div>
+        <div class="calc-answer" id="calc-answer"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lesson">
+    <div class="lesson-title">4.2 Balancing Chemical Equations</div>
+    <div class="lesson-body">
+      <p>A <em>chemical equation</em> shows what happens in a reaction: reactants on the left, products on the right, separated by an arrow. The <strong>law of conservation of mass</strong> states that atoms cannot be created or destroyed in a chemical reaction. Every atom present before the reaction must be present after it.</p>
+      <p>To satisfy this, we <em>balance</em> equations by adjusting the coefficients (the big numbers in front of formulas). You may NEVER change the subscripts inside a formula.</p>
+
+      <div class="steps">
+        <div class="step"><div class="step-num">1</div><div class="step-content"><h4>Write the unbalanced equation</h4><p>Write the correct formulas of all reactants and products. Example: H2 + O2 -> H2O</p></div></div>
+        <div class="step"><div class="step-num">2</div><div class="step-content"><h4>Count atoms on each side</h4><p>Left: 2 H, 2 O. Right: 2 H, 1 O. Oxygen is not balanced.</p></div></div>
+        <div class="step"><div class="step-num">3</div><div class="step-content"><h4>Adjust coefficients</h4><p>Put a 2 in front of H2O: H2 + O2 -> 2H2O. Now: Left: 2H, 2O. Right: 4H, 2O. Hydrogen is unbalanced.</p></div></div>
+        <div class="step"><div class="step-num">4</div><div class="step-content"><h4>Rebalance and check</h4><p>Put a 2 in front of H2: 2H2 + O2 -> 2H2O. Left: 4H, 2O. Right: 4H, 2O. Balanced!</p></div></div>
+      </div>
+
+      <div class="info-box example">
+        <div class="info-box-title">More Balancing Examples</div>
+        <ul>
+          <li>CH4 + 2O2 -> CO2 + 2H2O (combustion of methane)</li>
+          <li>2Al + 3Cl2 -> 2AlCl3</li>
+          <li>Fe2O3 + 3CO -> 2Fe + 3CO2 (iron smelting)</li>
+          <li>4NH3 + 5O2 -> 4NO + 6H2O (Ostwald process)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="lesson">
+    <div class="lesson-title">4.3 Types of Chemical Reactions</div>
+    <div class="lesson-body">
+      <p>Chemical reactions fall into five major categories. Recognizing the type helps you predict the products.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Type</th><th>Pattern</th><th>Example</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Synthesis</strong></td><td>A + B -> AB</td><td>2H2 + O2 -> 2H2O</td></tr>
+            <tr><td><strong>Decomposition</strong></td><td>AB -> A + B</td><td>2H2O -> 2H2 + O2</td></tr>
+            <tr><td><strong>Single Replacement</strong></td><td>A + BC -> AC + B</td><td>Zn + 2HCl -> ZnCl2 + H2</td></tr>
+            <tr><td><strong>Double Replacement</strong></td><td>AB + CD -> AD + CB</td><td>NaCl + AgNO3 -> NaNO3 + AgCl</td></tr>
+            <tr><td><strong>Combustion</strong></td><td>Hydrocarbon + O2 -> CO2 + H2O</td><td>C3H8 + 5O2 -> 3CO2 + 4H2O</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="lesson">
+    <div class="lesson-title">4.4 Limiting Reagents and Percent Yield</div>
+    <div class="lesson-body">
+      <p>In a real reaction, you rarely have the exact right amounts of reactants. One reactant will run out before the others - this is the <em>limiting reagent</em>. The limiting reagent determines how much product can form. The other reagents are in <em>excess</em>.</p>
+
+      <div class="steps">
+        <div class="step"><div class="step-num">1</div><div class="step-content"><h4>Convert all reactants to moles</h4><p>Use moles = mass / molar mass for each reactant.</p></div></div>
+        <div class="step"><div class="step-num">2</div><div class="step-content"><h4>Divide by stoichiometric coefficients</h4><p>For each reactant, divide the moles you have by the coefficient in the balanced equation. The reactant giving the SMALLEST result is the limiting reagent.</p></div></div>
+        <div class="step"><div class="step-num">3</div><div class="step-content"><h4>Calculate theoretical yield</h4><p>Use the moles of the limiting reagent and the stoichiometric ratio to find moles of product, then convert to grams.</p></div></div>
+      </div>
+
+      <div class="formula-box">
+        <span class="formula-label">Percent Yield</span>
+        % Yield = (Actual Yield / Theoretical Yield) x 100
+      </div>
+
+      <div class="info-box example">
+        <div class="info-box-title">Worked Example</div>
+        <p>Reaction: N2 + 3H2 -> 2NH3</p>
+        <p>Given: 28 g N2 and 6 g H2. How much NH3 can form?</p>
+        <p>Moles N2 = 28/28 = 1.0 mol. Moles H2 = 6/2 = 3.0 mol.</p>
+        <p>Divide by coefficients: N2: 1.0/1 = 1.0. H2: 3.0/3 = 1.0. They are equal - both are limiting!</p>
+        <p>Moles NH3 = 1.0 mol N2 x (2 mol NH3 / 1 mol N2) = 2.0 mol NH3</p>
+        <p>Mass NH3 = 2.0 x 17 = <strong>34 g</strong></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUIZ 4 -->
+  <div class="quiz-section">
+    <div class="quiz-header"><h3>Chapter 4 Quiz - Stoichiometry</h3></div>
+    <div class="quiz-question" id="q4-1">
+      <div class="quiz-question-text">1. How many moles are in 44 grams of CO2? (Molar mass of CO2 = 44 g/mol)</div>
+      <div class="quiz-options">
+        <div class="quiz-option" onclick="selectOption(this,'q4-1','A')"><span class="opt-letter">A</span>2 moles</div>
+        <div class="quiz-option" onclick="selectOption(this,'q4-1','B')"><span class="opt-letter">B</span>0.5 moles</div>
+        <div class="quiz-option" onclick="selectOption(this,'q4-1','C')"><span class="opt-letter">C</span>1 mole</div>
+        <div class="quiz-option" onclick="selectOption(this,'q4-1','D')"><span class="opt-letter">D</span>44 moles</div>
+      </div>
+      <div class="quiz-feedback" id="fb-q4-1"></div>
+    </div>
+    <div class="quiz-question" id="q4-2">
+      <div class="quiz-question-text">2. When balancing: __ Al + __ O2 -> __ Al2O3, what are the coefficients?</div>
+      <div class="quiz-options">
+        <div class="quiz-option" onclick="selectOption(this,'q4-2','A')"><span class="opt-letter">A</span>2, 3, 1</div>
+        <div class="quiz-option" onclick="selectOption(this,'q4-2','B')"><span class="opt-letter">B</span>4, 3, 2</div>
+        <div class="quiz-option" onclick="selectOption(this,'q4-2','C')"><span class="opt-letter">C</span>2, 1, 2</div>
+        <div class="quiz-option" onclick="selectOption(this,'q4-2','D')"><span class="opt-letter">D</span>1, 1, 1</div>
+      </div>
+      <div class="quiz-feedback" id="fb-q4-2"></div>
+    </div>
+    <div class="quiz-question" id="q4-3">
+      <div class="quiz-question-text">3. If the theoretical yield of a reaction is 50 g but you only collect 38 g, what is the percent yield?</div>
+      <div class="quiz-options">
+        <div class="quiz-option" onclick="selectOption(this,'q4-3','A')"><span class="opt-letter">A</span>76%</div>
+        <div class="quiz-option" onclick="selectOption(this,'q4-3','B')"><span class="opt-letter">B</span>88%</div>
+        <div class="quiz-option" onclick="selectOption(this,'q4-3','C')"><span class="opt-letter">C</span>65%</div>
+        <div class="quiz-option" onclick="selectOption(this,'q4-3','D')"><span class="opt-letter">D</span>132%</div>
+      </div>
+      <div class="quiz-feedback" id="fb-q4-3"></div>
+    </div>
+
+    <button class="quiz-submit" onclick="submitQuiz('ch4',{'q4-1':'C','q4-2':'B','q4-3':'A'},{'q4-1':'Correct! moles = mass/molar mass = 44/44 = 1 mole.','q4-2':'Correct! 4Al + 3O2 -> 2Al2O3. Check: left = 4 Al, 6 O. Right = 4 Al (2x2), 6 O (3x2). Balanced!','q4-3':'Correct! % yield = (38/50) x 100 = 76%.'})">Submit Quiz</button>
+    <div class="quiz-score" id="score-ch4"><div class="quiz-score-num" id="score-ch4-num">0/3</div><div class="quiz-score-label">Quiz Complete.</div></div>
+  </div>
+
+  <div class="chapter-nav-btns">
+    <button class="chapter-nav-btn" onclick="showPage('ch3')">&#8592; Bonding</button>
+    <button class="chapter-nav-btn" onclick="showPage('ch5')">States of Matter &#8594;</button>
+  </div>
+</div>
+</div>
+
+<!-- ====================== CHAPTER 5: STATES OF MATTER ====================== -->
+<div id="page-ch5" class="chapter-page">
+<div class="section">
+  <button class="back-btn" onclick="showPage('home')">&#8592; Back to Chapters</button>
+  <div class="chapter-hero">
+    <span class="level-badge">Chapter 05 - Grade 11</span>
+    <h2>States of Matter and Gas Laws</h2>
+    <p>Matter exists in solid, liquid, gas, and plasma states. Understanding how gases behave under different conditions is one of the most practically useful areas of chemistry.</p>
+  </div>
+
+  <div class="lesson">
+    <div class="lesson-title">5.1 Comparing the States of Matter</div>
+    <div class="lesson-body">
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Property</th><th>Solid</th><th>Liquid</th><th>Gas</th></tr></thead>
+          <tbody>
+            <tr><td>Shape</td><td>Fixed</td><td>Takes container shape</td><td>Takes container shape</td></tr>
+            <tr><td>Volume</td><td>Fixed</td><td>Fixed</td><td>Expands to fill container</td></tr>
+            <tr><td>Particle arrangement</td><td>Very close, ordered lattice</td><td>Close, random</td><td>Far apart, random</td></tr>
+            <tr><td>Particle motion</td><td>Vibrate in place</td><td>Slide past each other</td><td>Move freely at high speed</td></tr>
+            <tr><td>Compressibility</td><td>Almost none</td><td>Almost none</td><td>Highly compressible</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>Phase changes (melting, freezing, boiling, condensing, sublimation, deposition) involve breaking or forming intermolecular forces while temperature stays constant during the change itself.</p>
+    </div>
+  </div>
+
+  <div class="lesson">
+    <div class="lesson-title">5.2 Gas Laws</div>
+    <div class="lesson-body">
+      <p>Gases are described by four measurable properties: <strong>pressure (P)</strong>, <strong>volume (V)</strong>, <strong>temperature (T in Kelvin)</strong>, and <strong>amount (n in moles)</strong>. The gas laws describe how these relate.</p>
+
+      <div class="info-box warning">
+        <div class="info-box-title">Always Use Kelvin for Temperature</div>
+        <p>All gas law equations require temperature in <strong>Kelvin</strong>. Convert: K = C + 273.15. At 0 K (absolute zero), particles theoretically stop moving.</p>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Law</th><th>What it Says</th><th>Formula</th><th>Constant</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Boyle's Law</strong></td><td>P and V are inversely proportional at constant T and n</td><td class="formula-cell">P1V1 = P2V2</td><td>T, n constant</td></tr>
+            <tr><td><strong>Charles's Law</strong></td><td>V and T are directly proportional at constant P and n</td><td class="formula-cell">V1/T1 = V2/T2</td><td>P, n constant</td></tr>
+            <tr><td><strong>Gay-Lussac's Law</strong></td><td>P and T are directly proportional at constant V and n</td><td class="formula-cell">P1/T1 = P2/T2</td><td>V, n constant</td></tr>
+            <tr><td><strong>Avogadro's Law</strong></td><td>V and n are directly proportional at constant P and T</td><td class="formula-cell">V1/n1 = V2/n2</td><td>P, T constant</td></tr>
+            <tr><td><strong>Ideal Gas Law</strong></td><td>Combines all four variables</td><td class="formula-cell">PV = nRT</td><td>R = 8.314 J/mol·K</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="info-box example">
+        <div class="info-box-title">Ideal Gas Law Example</div>
+        <p>How many moles of gas are in a 5.00 L container at 2.00 atm and 300 K?</p>
+        <p>PV = nRT, so n = PV/RT = (2.00 atm x 5.00 L) / (0.08206 L·atm/mol·K x 300 K)</p>
+        <p>n = 10.0 / 24.618 = <strong>0.406 mol</strong></p>
+        <p>(Note: use R = 0.08206 L·atm/mol·K when pressure is in atm)</p>
+      </div>
+
+      <div class="info-box note">
+        <div class="info-box-title">Values of R</div>
+        <ul>
+          <li>R = 8.314 J/mol·K (SI units - when P is in Pa, V in m3)</li>
+          <li>R = 0.08206 L·atm/mol·K (when P is in atm, V in liters)</li>
+          <li>R = 62.36 L·mmHg/mol·K (when P is in mmHg)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="lesson">
+    <div class="lesson-title">5.3 Kinetic Molecular Theory</div>
+    <div class="lesson-body">
+      <p>The <em>Kinetic Molecular Theory (KMT)</em> is the set of assumptions about gases that explains why the gas laws work. An "ideal gas" obeys all these assumptions perfectly. Real gases deviate from ideal behavior, especially at high pressures and low temperatures.</p>
+      <ul style="padding-left:1.5rem; color:var(--text-dim);">
+        <li style="margin-bottom:0.6rem">Gas particles are tiny points with negligible volume compared to the container.</li>
+        <li style="margin-bottom:0.6rem">Gas particles are in constant, random motion in straight lines.</li>
+        <li style="margin-bottom:0.6rem">Collisions between particles and walls are perfectly elastic (no energy loss).</li>
+        <li style="margin-bottom:0.6rem">There are no attractive or repulsive forces between ideal gas particles.</li>
+        <li>The average kinetic energy of particles is directly proportional to the Kelvin temperature: KE = (3/2)kT</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- QUIZ 5 -->
+  <div class="quiz-section">
+    <div class="quiz-header"><h3>Chapter 5 Quiz - States of Matter</h3></div>
+    <div class="quiz-question" id="q5-1">
+      <div class="quiz-question-text">1. A gas has pressure 2 atm and volume 5 L. If the volume increases to 10 L at constant temperature, what is the new pressure?</div>
+      <div class="quiz-options">
+        <div class="quiz-option" onclick="selectOption(this,'q5-1','A')"><span class="opt-letter">A</span>4 atm</div>
+        <div class="quiz-option" onclick="selectOption(this,'q5-1','B')"><span class="opt-letter">B</span>1 atm</div>
+        <div class="quiz-option" onclick="selectOption(this,'q5-1','C')"><span class="opt-letter">C</span>2 atm</div>
+        <div class="quiz-option" onclick="selectOption(this,'q5-1','D')"><span class="opt-letter">D</span>20 atm</div>
+      </div>
+      <div class="quiz-feedback" id="fb-q5-1"></div>
+    </div>
+    <div class="quiz-question" id="q5-2">
+      <div class="quiz-question-text">2. What temperature in Kelvin corresponds to 25 degrees Celsius?</div>
+      <div class="quiz-options">
+        <div class="quiz-option" onclick="selectOption(this,'q5-2','A')"><span class="opt-letter">A</span>25 K</div>
+        <div class="quiz-option" onclick="selectOption(this,'q5-2','B')"><span class="opt-letter">B</span>248 K</div>
+        <div class="quiz-option" onclick="selectOption(this,'q5-2','C')"><span class="opt-letter">C</span>298 K</div>
+        <div class="quiz-option" onclick="selectOption(this,'q5-2','D')"><span class="opt-letter">D</span>373 K</div>
+      </div>
+      <div class="quiz-feedback" id="fb-q5-2"></div>
+    </div>
+    <button class="quiz-submit" onclick="submitQuiz('ch5',{'q5-1':'B','q5-2':'C'},{'q5-1':'Correct! Boyle\'s Law: P1V1 = P2V2. 2 x 5 = P2 x 10. P2 = 10/10 = 1 atm. Doubling volume halves pressure.','q5-2':'Correct! K = C + 273 = 25 + 273 = 298 K.'})">Submit Quiz</button>
+    <div class="quiz-score" id="score-ch5"><div class="quiz-score-num" id="score-ch5-num">0/2</div><div class="quiz-score-label">Quiz Complete.</div></div>
+  </div>
+
+  <div class="chapter-nav-btns">
+    <button class="chapter-nav-btn" onclick="showPage('ch4')">&#8592; Stoichiometry</button>
+    <button class="chapter-nav-btn" onclick="showPage('ch6')">Thermodynamics &#8594;</button>
+  </div>
+</div>
+</div>
+
+<!-- ====================== CHAPTER 6: THERMODYNAMICS ====================== -->
+<div id="page-ch6" class="chapter-page">
+<div class="section">
+  <button class="back-btn" onclick="showPage('home')">&#8592; Back to Chapters</button>
+  <div class="chapter-hero">
+    <span class="level-badge">Chapter 06 - Grade 11-12</span>
+    <h2>Thermodynamics</h2>
+    <p>Thermodynamics is the study of energy. It tells us how much heat a reaction releases or absorbs, whether a reaction can happen spontaneously, and what drives chemical and physical changes.</p>
+  </div>
+
+  <div class="lesson">
+    <div class="lesson-title">6.1 Enthalpy and Heat of Reaction</div>
+    <div class="lesson-body">
+      <p><em>Enthalpy (H)</em> is a measure of the total energy content of a system. We cannot measure absolute enthalpy, but we can measure <strong>changes in enthalpy (deltaH)</strong> during reactions.</p>
+
+      <div class="info-box tip">
+        <div class="info-box-title">Exothermic vs Endothermic</div>
+        <ul>
+          <li><strong>Exothermic reaction:</strong> releases heat to surroundings. deltaH is negative. Products have less energy than reactants. Examples: combustion, neutralization.</li>
+          <li><strong>Endothermic reaction:</strong> absorbs heat from surroundings. deltaH is positive. Products have more energy than reactants. Examples: photosynthesis, melting ice, cooking an egg.</li>
+        </ul>
+      </div>
+
+      <div class="formula-box">
+        <span class="formula-label">Heat (q) Calculation</span>
+        q = m x c x deltaT
+        where: m = mass (g), c = specific heat capacity (J/g·C), deltaT = Tf - Ti
+        For water: c = 4.184 J/g·C
+      </div>
+    </div>
+  </div>
+
+  <div class="lesson">
+    <div class="lesson-title">6.2 Hess's Law</div>
+    <div class="lesson-body">
+      <p><em>Hess's Law</em> states that the total enthalpy change of a reaction is the same regardless of whether the reaction occurs in one step or in multiple steps. You can add or subtract equations (and their deltaH values) to find the deltaH of a target reaction.</p>
+
+      <div class="info-box note">
+        <div class="info-box-title">Rules for Manipulating Equations</div>
+        <ul>
+          <li>If you <strong>reverse</strong> an equation, <strong>flip the sign</strong> of deltaH (exothermic becomes endothermic).</li>
+          <li>If you <strong>multiply</strong> an equation by a factor, <strong>multiply deltaH</strong> by the same factor.</li>
+          <li>Species that appear on both sides cancel out.</li>
+        </ul>
+      </div>
+
+      <div class="formula-box">
+        <span class="formula-label">Standard Enthalpy of Formation - Hess's Law Shortcut</span>
+        deltaH_rxn = sum(deltaHf products) - sum(deltaHf reactants)
+        (Standard enthalpy of formation of an element in its standard state = 0)
+      </div>
+    </div>
+  </div>
+
+  <div class="lesson">
+    <div class="lesson-title">6.3 Entropy and Gibbs Free Energy</div>
+    <div class="lesson-body">
+      <p><em>Entropy (S)</em> is a measure of disorder or randomness in a system. The universe always tends toward greater entropy (Second Law of Thermodynamics). Spontaneous processes generally increase the entropy of the universe.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Situation</th><th>Entropy Change (deltaS)</th></tr></thead>
+          <tbody>
+            <tr><td>Solid melts to liquid</td><td>Positive (more disorder)</td></tr>
+            <tr><td>Liquid evaporates to gas</td><td>Positive (much more disorder)</td></tr>
+            <tr><td>Gas dissolves in liquid</td><td>Negative (less disorder)</td></tr>
+            <tr><td>More moles of gas products than reactants</td><td>Positive</td></tr>
+            <tr><td>Temperature increases</td><td>Positive</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p><em>Gibbs Free Energy (G)</em> combines enthalpy and entropy into one criterion for spontaneity. If deltaG is negative, the reaction is spontaneous at that temperature.</p>
+
+      <div class="formula-box">
+        <span class="formula-label">Gibbs Free Energy</span>
+        deltaG = deltaH - T * deltaS
+        Spontaneous if deltaG is negative (< 0)
+        At equilibrium: deltaG = 0
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>deltaH</th><th>deltaS</th><th>Spontaneous?</th></tr></thead>
+          <tbody>
+            <tr><td>Negative (exothermic)</td><td>Positive</td><td>Always (at all temperatures)</td></tr>
+            <tr><td>Negative (exothermic)</td><td>Negative</td><td>Only at low temperature</td></tr>
+            <tr><td>Positive (endothermic)</td><td>Positive</td><td>Only at high temperature</td></tr>
+            <tr><td>Positive (endothermic)</td><td>Negative</td><td>Never spontaneous</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUIZ 6 -->
+  <div class="quiz-section">
+    <div class="quiz-header"><h3>Chapter 6 Quiz - Thermodynamics</h3></div>
+    <div class="quiz-question" id="q6-1">
+      <div class="quiz-question-text">1. A reaction has deltaH = -200 kJ and deltaS = +150 J/K. Is this reaction spontaneous?</div>
+      <div class="quiz-options">
+        <div class="quiz-option" onclick="selectOption(this,'q6-1','A')"><span class="opt-letter">A</span>Never spontaneous</div>
+        <div class="quiz-option" onclick="selectOption(this,'q6-1','B')"><span class="opt-letter">B</span>Only at high temperatures</div>
+        <div class="quiz-option" onclick="selectOption(this,'q6-1','C')"><span class="opt-letter">C</span>Always spontaneous</div>
+        <div class="quiz-option" onclick="selectOption(this,'q6-1','D')"><span class="opt-letter">D</span>Only at low temperatures</div>
+      </div>
+      <div class="quiz-feedback" id="fb-q6-1"></div>
+    </div>
+    <div class="quiz-question" id="q6-2">
+      <div class="quiz-question-text">2. How much heat is released when 200 g of water cools from 80 C to 20 C? (c = 4.184 J/g·C)</div>
+      <div class="quiz-options">
+        <div class="quiz-option" onclick="selectOption(this,'q6-2','A')"><span class="opt-letter">A</span>50,208 J</div>
+        <div class="quiz-option" onclick="selectOption(this,'q6-2','B')"><span class="opt-letter">B</span>5,021 J</div>
+        <div class="quiz-option" onclick="selectOption(this,'q6-2','C')"><span class="opt-letter">C</span>837 J</div>
+        <div class="quiz-option" onclick="selectOption(this,'q6-2','D')"><span class="opt-letter">D</span>100,416 J</div>
+      </div>
+      <div class="quiz-feedback" id="fb-q6-2"></div>
+    </div>
+    <button class="quiz-submit" onclick="submitQuiz('ch6',{'q6-1':'C','q6-2':'A'},{'q6-1':'Correct! deltaH is negative (favors spontaneous) and deltaS is positive (favors spontaneous). deltaG = (-) - T(+) is always negative, so always spontaneous.','q6-2':'Correct! q = m x c x deltaT = 200 x 4.184 x (80-20) = 200 x 4.184 x 60 = 50,208 J.'})">Submit Quiz</button>
+    <div class="quiz-score" id="score-ch6"><div class="quiz-score-num" id="score-ch6-num">0/2</div><div class="quiz-score-label">Quiz Complete.</div></div>
+  </div>
+
+  <div class="chapter-nav-btns">
+    <button class="chapter-nav-btn" onclick="showPage('ch5')">&#8592; States of Matter</button>
+    <button class="chapter-nav-btn" onclick="showPage('ch7')">Equilibrium &#8594;</button>
+  </div>
+</div>
+</div>
+
+<!-- ====================== CHAPTER 7: EQUILIBRIUM ====================== -->
+<div id="page-ch7" class="chapter-page">
+<div class="section">
+  <button class="back-btn" onclick="showPage('home')">&#8592; Back to Chapters</button>
+  <div class="chapter-hero">
+    <span class="level-badge">Chapter 07 - Grade 12</span>
+    <h2>Chemical Equilibrium</h2>
+    <p>Most reactions do not go to completion. They reach a state of dynamic equilibrium where the forward and reverse reactions occur at the same rate. Understanding equilibrium is essential for industrial chemistry, biology, and everyday life.</p>
+  </div>
+
+  <div class="lesson">
+    <div class="lesson-title">7.1 Dynamic Equilibrium</div>
+    <div class="lesson-body">
+      <p>A <em>reversible reaction</em> can proceed in both directions. When you start with reactants, the forward reaction dominates. As products build up, the reverse reaction speeds up. Eventually, the forward and reverse rates become equal - this is <em>dynamic equilibrium</em>.</p>
+      <p>At equilibrium, the concentrations of reactants and products are constant but NOT necessarily equal. The reaction is still happening in both directions - it just looks like nothing is changing from the outside.</p>
+
+      <div class="info-box tip">
+        <div class="info-box-title">What "Dynamic" Means</div>
+        <p>At equilibrium, reactants are still turning into products and products are turning back into reactants - at equal rates. It is not static (nothing happening) but dynamic (both directions happening at the same rate).</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="lesson">
+    <div class="lesson-title">7.2 The Equilibrium Constant Kc</div>
+    <div class="lesson-body">
+      <p>For a reaction: aA + bB &#8652; cC + dD, the equilibrium constant is defined as:</p>
+      <div class="formula-box">
+        <span class="formula-label">Equilibrium Constant Expression</span>
+        Kc = [C]^c [D]^d / [A]^a [B]^b
+        (concentrations in mol/L, raised to stoichiometric coefficients)
+        Pure solids and liquids are NOT included in the expression.
+      </div>
+
+      <div class="info-box note">
+        <div class="info-box-title">Interpreting K</div>
+        <ul>
+          <li><strong>K >> 1</strong> (very large): Equilibrium lies to the right - mostly products at equilibrium.</li>
+          <li><strong>K << 1</strong> (very small): Equilibrium lies to the left - mostly reactants at equilibrium.</li>
+          <li><strong>K ≈ 1</strong>: Significant amounts of both reactants and products present.</li>
+        </ul>
+      </div>
+
+      <p>The <strong>reaction quotient Q</strong> has the same form as Kc but uses current concentrations (not necessarily at equilibrium):</p>
+      <ul style="padding-left:1.5rem; color:var(--text-dim);">
+        <li style="margin-bottom:0.4rem">If <strong>Q < K</strong>: reaction will proceed forward (make more products)</li>
+        <li style="margin-bottom:0.4rem">If <strong>Q > K</strong>: reaction will proceed reverse (make more reactants)</li>
+        <li>If <strong>Q = K</strong>: system is already at equilibrium</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="lesson">
+    <div class="lesson-title">7.3 ICE Tables</div>
+    <div class="lesson-body">
+      <p>An <em>ICE table</em> (Initial, Change, Equilibrium) is the standard method for calculating equilibrium concentrations when you know the initial concentrations and K.</p>
+
+      <div class="info-box example">
+        <div class="info-box-title">Worked ICE Table Example</div>
+        <p>Reaction: H2 + I2 &#8652; 2HI. K = 50. Start with [H2] = [I2] = 1.0 M, [HI] = 0.</p>
+        <div class="table-wrap" style="margin-top:1rem;">
+          <table>
+            <thead><tr><th></th><th>H2</th><th>I2</th><th>2HI</th></tr></thead>
+            <tbody>
+              <tr><td>Initial</td><td>1.0</td><td>1.0</td><td>0</td></tr>
+              <tr><td>Change</td><td>-x</td><td>-x</td><td>+2x</td></tr>
+              <tr><td>Equilibrium</td><td>1.0-x</td><td>1.0-x</td><td>2x</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="margin-top:1rem;">Kc = (2x)^2 / (1-x)(1-x) = 50</p>
+        <p>Taking square root: 2x/(1-x) = 7.07. Solve: 2x = 7.07 - 7.07x. 9.07x = 7.07. x = 0.779</p>
+        <p>So at equilibrium: [H2] = [I2] = 1-0.779 = <strong>0.221 M</strong>, [HI] = 2(0.779) = <strong>1.558 M</strong></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="lesson">
+    <div class="lesson-title">7.4 Le Chatelier's Principle</div>
+    <div class="lesson-body">
+      <p><em>Le Chatelier's Principle</em>: If a system at equilibrium is disturbed, the system will shift to partially counteract the disturbance and restore equilibrium.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Disturbance</th><th>System Response</th></tr></thead>
+          <tbody>
+            <tr><td>Add reactant</td><td>Shift forward (toward products) to use up added reactant</td></tr>
+            <tr><td>Remove reactant</td><td>Shift reverse (toward reactants) to replace removed reactant</td></tr>
+            <tr><td>Add product</td><td>Shift reverse to use up added product</td></tr>
+            <tr><td>Remove product</td><td>Shift forward to replace removed product</td></tr>
+            <tr><td>Increase pressure (compress gas)</td><td>Shift toward side with fewer moles of gas</td></tr>
+            <tr><td>Decrease pressure (expand volume)</td><td>Shift toward side with more moles of gas</td></tr>
+            <tr><td>Increase temperature</td><td>Shift in endothermic direction (absorbs heat)</td></tr>
+            <tr><td>Decrease temperature</td><td>Shift in exothermic direction (releases heat)</td></tr>
+            <tr><td>Add catalyst</td><td>No shift. Reaches equilibrium faster but same K.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUIZ 7 -->
+  <div class="quiz-section">
+    <div class="quiz-header"><h3>Chapter 7 Quiz - Equilibrium</h3></div>
+    <div class="quiz-question" id="q7-1">
+      <div class="quiz-question-text">1. For the reaction N2 + 3H2 &#8652; 2NH3, if Q < K, what will happen?</div>
+      <div class="quiz-options">
+        <div class="quiz-option" onclick="selectOption(this,'q7-1','A')"><span class="opt-letter">A</span>The reaction shifts in reverse (makes more N2 and H2)</div>
+        <div class="quiz-option" onclick="selectOption(this,'q7-1','B')"><span class="opt-letter">B</span>Nothing changes, the system is at equilibrium</div>
+        <div class="quiz-option" onclick="selectOption(this,'q7-1','C')"><span class="opt-letter">C</span>The reaction shifts forward (makes more NH3)</div>
+        <div class="quiz-option" onclick="selectOption(this,'q7-1','D')"><span class="opt-letter">D</span>The reaction stops completely</div>
+      </div>
+      <div class="quiz-feedback" id="fb-q7-1"></div>
+    </div>
+    <div class="quiz-question" id="q7-2">
+      <div class="quiz-question-text">2. The Haber process: N2 + 3H2 &#8652; 2NH3 (exothermic). To maximize NH3 yield, you should:</div>
+      <div class="quiz-options">
+        <div class="quiz-option" onclick="selectOption(this,'q7-2','A')"><span class="opt-letter">A</span>High temperature, low pressure</div>
+        <div class="quiz-option" onclick="selectOption(this,'q7-2','B')"><span class="opt-letter">B</span>Low temperature, high pressure</div>
+        <div class="quiz-option" onclick="selectOption(this,'q7-2','C')"><span class="opt-letter">C</span>High temperature, high pressure</div>
+        <div class="quiz-option" onclick="selectOption(this,'q7-2','D')"><span class="opt-letter">D</span>Low temperature, low pressure</div>
+      </div>
+      <div class="quiz-feedback" id="fb-q7-2"></div>
+    </div>
+    <button class="quiz-submit" onclick="submitQuiz('ch7',{'q7-1':'C','q7-2':'B'},{'q7-1':'Correct! Q < K means not enough products yet. The forward reaction dominates to build up products until Q = K.','q7-2':'Correct! Low temperature favors the exothermic direction (more NH3). High pressure favors fewer moles of gas (products side: 2 vs reactants: 4). Both maximize NH3.'})">Submit Quiz</button>
+    <div class="quiz-score" id="score-ch7"><div class="quiz-score-num" id="score-ch7-num">0/2</div><div class="quiz-score-label">Quiz Complete.</div></div>
+  </div>
+
+  <div class="chapter-nav-btns">
+    <button class="chapter-nav-btn" onclick="showPage('ch6')">&#8592; Thermodynamics</button>
+    <button class="chapter-nav-btn" onclick="showPage('ch8')">Acids and Bases &#8594;</button>
+  </div>
+</div>
+</div>
+
+<!-- ====================== CHAPTER 8: ACIDS AND BASES ====================== -->
+<div id="page-ch8" class="chapter-page">
+<div class="section">
+  <button class="back-btn" onclick="showPage('home')">&#8592; Back to Chapters</button>
+  <div class="chapter-hero">
+    <span class="level-badge">Chapter 08 - Grade 12</span>
+    <h2>Acids, Bases, and Buffers</h2>
+    <p>Acids and bases are central to nearly all of chemistry and biology. From the acid in your stomach to the buffer systems in your blood, understanding this topic is vital for any scientist.</p>
+  </div>
+
+  <div class="lesson">
+    <div class="lesson-title">8.1 Three Theories of Acids and Bases</div>
+    <div class="lesson-body">
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Theory</th><th>Acid is...</th><th>Base is...</th><th>Limitation</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Arrhenius</strong></td><td>Produces H+ in water</td><td>Produces OH- in water</td><td>Only applies to aqueous solutions</td></tr>
+            <tr><td><strong>Bronsted-Lowry</strong></td><td>Proton (H+) donor</td><td>Proton (H+) acceptor</td><td>Only applies to proton transfer reactions</td></tr>
+            <tr><td><strong>Lewis</strong></td><td>Electron pair acceptor</td><td>Electron pair donor</td><td>Most general, but hardest to apply</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="info-box tip">
+        <div class="info-box-title">Conjugate Acid-Base Pairs (Bronsted-Lowry)</div>
+        <p>When an acid donates a proton, what remains is its <strong>conjugate base</strong>. When a base accepts a proton, what forms is its <strong>conjugate acid</strong>.</p>
+        <p>Example: HCl + H2O -> Cl- + H3O+</p>
+        <p>HCl is the acid, Cl- is its conjugate base. H2O is the base, H3O+ is its conjugate acid.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="lesson">
+    <div class="lesson-title">8.2 pH and pOH</div>
+    <div class="lesson-body">
+      <p>The <em>pH scale</em> measures the concentration of hydrogen ions (H+) or hydronium ions (H3O+) in a solution. It runs from 0 to 14 under normal conditions.</p>
+
+      <div class="formula-box">
+        <span class="formula-label">pH, pOH, and Kw</span>
+        pH = -log[H+]
+        pOH = -log[OH-]
+        pH + pOH = 14 (at 25 C)
+        Kw = [H+][OH-] = 1.0 x 10^-14 (at 25 C)
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>pH Range</th><th>Classification</th><th>Examples</th></tr></thead>
+          <tbody>
+            <tr><td>0 - 6.9</td><td>Acidic</td><td>HCl, vinegar (2.4), coffee (5), milk (6.5)</td></tr>
+            <tr><td>7.0</td><td>Neutral</td><td>Pure water at 25 C</td></tr>
+            <tr><td>7.1 - 14</td><td>Basic (alkaline)</td><td>Blood (7.4), baking soda (8.3), bleach (12.5), NaOH (14)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="info-box warning">
+        <div class="info-box-title">pH is Logarithmic</div>
+        <p>Each step on the pH scale represents a <strong>10x change</strong> in hydrogen ion concentration. pH 3 is 10 times more acidic than pH 4, and 100 times more acidic than pH 5.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="lesson">
+    <div class="lesson-title">8.3 Strong vs Weak Acids and Bases</div>
+    <div class="lesson-body">
+      <p>A <em>strong acid</em> dissociates (breaks apart) completely in water. A <em>weak acid</em> only partially dissociates - it establishes an equilibrium.</p>
+
+      <div class="info-box note">
+        <div class="info-box-title">The 7 Strong Acids (Memorize These)</div>
+        <p>HCl (hydrochloric), HBr (hydrobromic), HI (hydroiodic), HNO3 (nitric), H2SO4 (sulfuric), HClO4 (perchloric), HClO3 (chloric)</p>
+        <p>Everything else is a weak acid.</p>
+      </div>
+
+      <p>Weak acids have an acid dissociation constant <strong>Ka</strong>. The stronger the weak acid, the larger its Ka.</p>
+      <div class="formula-box">
+        <span class="formula-label">Weak Acid Equilibrium</span>
+        HA &#8652; H+ + A-
+        Ka = [H+][A-] / [HA]
+        For weak acids: pH = 0.5(pKa - log C)  where C = initial concentration
+      </div>
+    </div>
+  </div>
+
+  <div class="lesson">
+    <div class="lesson-title">8.4 Buffers</div>
+    <div class="lesson-body">
+      <p>A <em>buffer</em> is a solution that resists changes in pH when small amounts of acid or base are added. Buffers consist of a weak acid and its conjugate base (or a weak base and its conjugate acid).</p>
+      <p>The most famous buffer in biology is the carbonic acid/bicarbonate buffer in blood, which keeps blood pH at 7.35-7.45.</p>
+
+      <div class="formula-box">
+        <span class="formula-label">Henderson-Hasselbalch Equation</span>
+        pH = pKa + log([A-] / [HA])
+        where pKa = -log(Ka), [A-] = conjugate base concentration, [HA] = weak acid concentration
+      </div>
+
+      <div class="info-box example">
+        <div class="info-box-title">Buffer Calculation</div>
+        <p>Calculate the pH of a buffer with 0.10 M acetic acid (Ka = 1.8 x 10^-5) and 0.10 M sodium acetate.</p>
+        <p>pKa = -log(1.8 x 10^-5) = 4.74</p>
+        <p>pH = 4.74 + log(0.10/0.10) = 4.74 + log(1) = 4.74 + 0 = <strong>4.74</strong></p>
+        <p>When [acid] = [conjugate base], pH = pKa. This is the most effective buffering point.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUIZ 8 -->
+  <div class="quiz-section">
+    <div class="quiz-header"><h3>Chapter 8 Quiz - Acids and Bases</h3></div>
+    <div class="quiz-question" id="q8-1">
+      <div class="quiz-question-text">1. What is the pH of a solution with [H+] = 0.001 M?</div>
+      <div class="quiz-options">
+        <div class="quiz-option" onclick="selectOption(this,'q8-1','A')"><span class="opt-letter">A</span>1</div>
+        <div class="quiz-option" onclick="selectOption(this,'q8-1','B')"><span class="opt-letter">B</span>3</div>
+        <div class="quiz-option" onclick="selectOption(this,'q8-1','C')"><span class="opt-letter">C</span>11</div>
+        <div class="quiz-option" onclick="selectOption(this,'q8-1','D')"><span class="opt-letter">D</span>7</div>
+      </div>
+      <div class="quiz-feedback" id="fb-q8-1"></div>
+    </div>
+    <div class="quiz-question" id="q8-2">
+      <div class="quiz-question-text">2. According to Bronsted-Lowry theory, a base is defined as:</div>
+      <div class="quiz-options">
+        <div class="quiz-option" onclick="selectOption(this,'q8-2','A')"><span class="opt-letter">A</span>A substance that produces OH- in water</div>
+        <div class="quiz-option" onclick="selectOption(this,'q8-2','B')"><span class="opt-letter">B</span>An electron pair donor</div>
+        <div class="quiz-option" onclick="selectOption(this,'q8-2','C')"><span class="opt-letter">C</span>A proton acceptor</div>
+        <div class="quiz-option" onclick="selectOption(this,'q8-2','D')"><span class="opt-letter">D</span>A proton donor</div>
+      </div>
+      <div class="quiz-feedback" id="fb-q8-2"></div>
+    </div>
+    <div class="quiz-question" id="q8-3">
+      <div class="quiz-question-text">3. A buffer works best at pH values close to:</div>
+      <div class="quiz-options">
+        <div class="quiz-option" onclick="selectOption(this,'q8-3','A')"><span class="opt-letter">A</span>7 always</div>
+        <div class="quiz-option" onclick="selectOption(this,'q8-3','B')"><span class="opt-letter">B</span>The pKa of the weak acid</div>
+        <div class="quiz-option" onclick="selectOption(this,'q8-3','C')"><span class="opt-letter">C</span>0</div>
+        <div class="quiz-option" onclick="selectOption(this,'q8-3','D')"><span class="opt-letter">D</span>14</div>
+      </div>
+      <div class="quiz-feedback" id="fb-q8-3"></div>
+    </div>
+    <button class="quiz-submit" onclick="submitQuiz('ch8',{'q8-1':'B','q8-2':'C','q8-3':'B'},{'q8-1':'Correct! pH = -log[H+] = -log(0.001) = -log(10^-3) = 3.','q8-2':'Correct! Bronsted-Lowry: an acid donates H+, a base accepts H+. This is broader than Arrhenius.','q8-3':'Correct! When pH = pKa, the concentrations of acid and conjugate base are equal - optimal buffering capacity.'})">Submit Quiz</button>
+    <div class="quiz-score" id="score-ch8"><div class="quiz-score-num" id="score-ch8-num">0/3</div><div class="quiz-score-label">Quiz Complete.</div></div>
+  </div>
+
+  <div class="chapter-nav-btns">
+    <button class="chapter-nav-btn" onclick="showPage('ch7')">&#8592; Equilibrium</button>
+    <button class="chapter-nav-btn" onclick="showPage('ch9')">Electrochemistry &#8594;</button>
+  </div>
+</div>
+</div>
+
+<!-- ====================== CHAPTER 9: ELECTROCHEMISTRY ====================== -->
+<div id="page-ch9" class="chapter-page">
+<div class="section">
+  <button class="back-btn" onclick="showPage('home')">&#8592; Back to Chapters</button>
+  <div class="chapter-hero">
+    <span class="level-badge">Chapter 09 - University Year 1</span>
+    <h2>Electrochemistry</h2>
+    <p>Electrochemistry connects chemistry and electricity. Batteries, fuel cells, electroplating, and corrosion prevention all rely on the principles of oxidation and reduction. This is where chemistry gets genuinely powerful.</p>
+  </div>
+
+  <div class="lesson">
+    <div class="lesson-title">9.1 Oxidation and Reduction (Redox)</div>
+    <div class="lesson-body">
+      <p>Every electrochemical reaction involves the transfer of electrons. <em>Oxidation</em> is the loss of electrons. <em>Reduction</em> is the gain of electrons. They always occur together - hence "redox".</p>
+
+      <div class="info-box tip">
+        <div class="info-box-title">OIL RIG - Never Forget This</div>
+        <p><strong>O</strong>xidation <strong>I</strong>s <strong>L</strong>oss (of electrons)</p>
+        <p><strong>R</strong>eduction <strong>I</strong>s <strong>G</strong>ain (of electrons)</p>
+        <p>The substance that gets oxidized is the <strong>reducing agent</strong> (it reduces the other substance by giving electrons). The substance that gets reduced is the <strong>oxidizing agent</strong>.</p>
+      </div>
+
+      <p><em>Oxidation numbers (oxidation states)</em> track which atoms gain and lose electrons. Rules:</p>
+      <ul style="padding-left:1.5rem; color:var(--text-dim);">
+        <li style="margin-bottom:0.3rem">Pure elements have oxidation number 0</li>
+        <li style="margin-bottom:0.3rem">Monoatomic ions equal their charge (Na+ = +1, O2- = -2)</li>
+        <li style="margin-bottom:0.3rem">H is +1 (except in metal hydrides where it is -1)</li>
+        <li style="margin-bottom:0.3rem">O is -2 (except in peroxides where it is -1, and OF2 where it is +2)</li>
+        <li>Sum of all oxidation numbers in a neutral compound = 0; in an ion = the charge</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="lesson">
+    <div class="lesson-title">9.2 Galvanic Cells</div>
+    <div class="lesson-body">
+      <p>A <em>galvanic (voltaic) cell</em> converts chemical energy into electrical energy spontaneously. It consists of two half-cells connected by an external wire (for electrons) and a salt bridge (for ions).</p>
+      <ul style="padding-left:1.5rem; color:var(--text-dim); margin-bottom:1rem;">
+        <li style="margin-bottom:0.4rem"><strong style="color:var(--white)">Anode (-):</strong> Where oxidation occurs. The metal dissolves into solution.</li>
+        <li style="margin-bottom:0.4rem"><strong style="color:var(--white)">Cathode (+):</strong> Where reduction occurs. Metal ions from solution deposit onto the electrode.</li>
+        <li><strong style="color:var(--white)">Salt bridge:</strong> Allows ions to flow between solutions, maintaining electrical neutrality.</li>
+      </ul>
+
+      <div class="info-box note">
+        <div class="info-box-title">Cell Notation</div>
+        <p>A shorthand way to describe a galvanic cell: Anode | Anode solution || Cathode solution | Cathode</p>
+        <p>Example: Zn | Zn2+(1M) || Cu2+(1M) | Cu</p>
+        <p>Single vertical bar = phase boundary. Double bar = salt bridge.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="lesson">
+    <div class="lesson-title">9.3 Standard Reduction Potentials and Cell Voltage</div>
+    <div class="lesson-body">
+      <p>The <em>standard reduction potential (E)</em> measures how strongly a species wants to gain electrons under standard conditions (1 M, 1 atm, 25 C). It is measured against the standard hydrogen electrode (SHE), which is assigned E = 0.00 V.</p>
+      <p>More positive E = stronger tendency to be reduced = stronger oxidizing agent.</p>
+
+      <div class="formula-box">
+        <span class="formula-label">Cell Potential</span>
+        E_cell = E_cathode - E_anode
+        (Both values come from standard reduction potential tables)
+        If E_cell > 0, the reaction is spontaneous.
+        If E_cell less than 0, the reaction is non-spontaneous (needs energy input).
+      </div>
+
+      <div class="formula-box">
+        <span class="formula-label">Nernst Equation (at non-standard conditions)</span>
+        E = E_standard - (RT/nF) * ln(Q)
+        At 25 C: E = E_standard - (0.0592/n) * log(Q)
+        where: n = moles of electrons transferred, F = Faraday constant (96,485 C/mol), Q = reaction quotient
+      </div>
+
+      <div class="info-box example">
+        <div class="info-box-title">Standard Reduction Potentials (Selected)</div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Half Reaction</th><th>E (V)</th></tr></thead>
+            <tbody>
+              <tr><td>F2 + 2e- -> 2F-</td><td>+2.87</td></tr>
+              <tr><td>MnO4- + 8H+ + 5e- -> Mn2+ + 4H2O</td><td>+1.51</td></tr>
+              <tr><td>Cl2 + 2e- -> 2Cl-</td><td>+1.36</td></tr>
+              <tr><td>O2 + 4H+ + 4e- -> 2H2O</td><td>+1.23</td></tr>
+              <tr><td>Cu2+ + 2e- -> Cu</td><td>+0.34</td></tr>
+              <tr><td>2H+ + 2e- -> H2</td><td>0.00 (reference)</td></tr>
+              <tr><td>Zn2+ + 2e- -> Zn</td><td>-0.76</td></tr>
+              <tr><td>Al3+ + 3e- -> Al</td><td>-1.66</td></tr>
+              <tr><td>Li+ + e- -> Li</td><td>-3.04</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUIZ 9 -->
+  <div class="quiz-section">
+    <div class="quiz-header"><h3>Chapter 9 Quiz - Electrochemistry</h3></div>
+    <div class="quiz-question" id="q9-1">
+      <div class="quiz-question-text">1. In the reaction Zn + Cu2+ -> Zn2+ + Cu, which species is oxidized?</div>
+      <div class="quiz-options">
+        <div class="quiz-option" onclick="selectOption(this,'q9-1','A')"><span class="opt-letter">A</span>Cu2+</div>
+        <div class="quiz-option" onclick="selectOption(this,'q9-1','B')"><span class="opt-letter">B</span>Cu</div>
+        <div class="quiz-option" onclick="selectOption(this,'q9-1','C')"><span class="opt-letter">C</span>Zn2+</div>
+        <div class="quiz-option" onclick="selectOption(this,'q9-1','D')"><span class="opt-letter">D</span>Zn</div>
+      </div>
+      <div class="quiz-feedback" id="fb-q9-1"></div>
+    </div>
+    <div class="quiz-question" id="q9-2">
+      <div class="quiz-question-text">2. Using reduction potentials: E(Cu2+/Cu) = +0.34 V and E(Zn2+/Zn) = -0.76 V. What is E_cell for Zn|Cu cell?</div>
+      <div class="quiz-options">
+        <div class="quiz-option" onclick="selectOption(this,'q9-2','A')"><span class="opt-letter">A</span>-0.42 V</div>
+        <div class="quiz-option" onclick="selectOption(this,'q9-2','B')"><span class="opt-letter">B</span>+0.42 V</div>
+        <div class="quiz-option" onclick="selectOption(this,'q9-2','C')"><span class="opt-letter">C</span>+1.10 V</div>
+        <div class="quiz-option" onclick="selectOption(this,'q9-2','D')"><span class="opt-letter">D</span>-1.10 V</div>
+      </div>
+      <div class="quiz-feedback" id="fb-q9-2"></div>
+    </div>
+    <button class="quiz-submit" onclick="submitQuiz('ch9',{'q9-1':'D','q9-2':'C'},{'q9-1':'Correct! Zn goes from oxidation state 0 to +2 - it lost 2 electrons. That is oxidation. OIL = Oxidation Is Loss.','q9-2':'Correct! Zn is the anode (oxidized, lower E). Cu is the cathode (reduced, higher E). E_cell = E_cathode - E_anode = 0.34 - (-0.76) = 1.10 V.'})">Submit Quiz</button>
+    <div class="quiz-score" id="score-ch9"><div class="quiz-score-num" id="score-ch9-num">0/2</div><div class="quiz-score-label">Quiz Complete.</div></div>
+  </div>
+
+  <div class="chapter-nav-btns">
+    <button class="chapter-nav-btn" onclick="showPage('ch8')">&#8592; Acids and Bases</button>
+    <button class="chapter-nav-btn" onclick="showPage('ch10')">Organic Chemistry &#8594;</button>
+  </div>
+</div>
+</div>
+
+<!-- ====================== CHAPTER 10: ORGANIC CHEMISTRY ====================== -->
+<div id="page-ch10" class="chapter-page">
+<div class="section">
+  <button class="back-btn" onclick="showPage('home')">&#8592; Back to Chapters</button>
+  <div class="chapter-hero">
+    <span class="level-badge">Chapter 10 - University Year 1-2</span>
+    <h2>Organic Chemistry</h2>
+    <p>Organic chemistry is the chemistry of carbon compounds. Carbon's unique ability to form four bonds and chain with itself creates millions of possible molecules - including all the molecules of life. This chapter introduces the structures, names, and reactions of organic compounds.</p>
+  </div>
+
+  <div class="lesson">
+    <div class="lesson-title">10.1 Why Carbon is Special</div>
+    <div class="lesson-body">
+      <p>Carbon (C) is the backbone of organic chemistry for several reasons:</p>
+      <ul style="padding-left:1.5rem; color:var(--text-dim);">
+        <li style="margin-bottom:0.5rem"><strong style="color:var(--white)">4 bonds:</strong> Carbon forms exactly 4 bonds, allowing it to connect to many different atoms and groups.</li>
+        <li style="margin-bottom:0.5rem"><strong style="color:var(--white)">Catenation:</strong> Carbon bonds strongly to itself, forming chains, rings, and branching structures of any length.</li>
+        <li style="margin-bottom:0.5rem"><strong style="color:var(--white)">Multiple bonding:</strong> Carbon forms single, double, and triple bonds to other carbons and to heteroatoms (N, O, S, etc.).</li>
+        <li><strong style="color:var(--white)">Stability:</strong> C-C and C-H bonds are strong and stable under normal conditions.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="lesson">
+    <div class="lesson-title">10.2 Hydrocarbons - The Basic Framework</div>
+    <div class="lesson-body">
+      <p><em>Hydrocarbons</em> are compounds containing only carbon and hydrogen. They form the backbone of all organic molecules.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Type</th><th>Bond</th><th>General Formula</th><th>Example</th><th>Name</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Alkane</strong></td><td>All single bonds</td><td>CnH2n+2</td><td>CH4</td><td>Methane</td></tr>
+            <tr><td><strong>Alkene</strong></td><td>One C=C double bond</td><td>CnH2n</td><td>C2H4</td><td>Ethene</td></tr>
+            <tr><td><strong>Alkyne</strong></td><td>One C≡C triple bond</td><td>CnH2n-2</td><td>C2H2</td><td>Ethyne</td></tr>
+            <tr><td><strong>Aromatic</strong></td><td>Delocalized benzene ring</td><td>C6H6 base</td><td>C6H6</td><td>Benzene</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>The naming prefixes for carbon chain length are critical - they are used in ALL organic compound names:</p>
+
+      <div class="rule-grid">
+        <div class="rule-card"><div class="prefix">meth-</div><div class="meaning">1 carbon</div><div class="example">CH4 methane</div></div>
+        <div class="rule-card"><div class="prefix">eth-</div><div class="meaning">2 carbons</div><div class="example">C2H6 ethane</div></div>
+        <div class="rule-card"><div class="prefix">prop-</div><div class="meaning">3 carbons</div><div class="example">C3H8 propane</div></div>
+        <div class="rule-card"><div class="prefix">but-</div><div class="meaning">4 carbons</div><div class="example">C4H10 butane</div></div>
+        <div class="rule-card"><div class="prefix">pent-</div><div class="meaning">5 carbons</div><div class="example">C5H12 pentane</div></div>
+        <div class="rule-card"><div class="prefix">hex-</div><div class="meaning">6 carbons</div><div class="example">C6H14 hexane</div></div>
+        <div class="rule-card"><div class="prefix">hept-</div><div class="meaning">7 carbons</div><div class="example">C7H16 heptane</div></div>
+        <div class="rule-card"><div class="prefix">oct-</div><div class="meaning">8 carbons</div><div class="example">C8H18 octane</div></div>
+        <div class="rule-card"><div class="prefix">non-</div><div class="meaning">9 carbons</div><div class="example">C9H20 nonane</div></div>
+        <div class="rule-card"><div class="prefix">dec-</div><div class="meaning">10 carbons</div><div class="example">C10H22 decane</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lesson">
+    <div class="lesson-title">10.3 IUPAC Naming of Organic Compounds</div>
+    <div class="lesson-body">
+      <p>IUPAC naming for organic compounds follows a strict set of rules. Here is the systematic approach:</p>
+
+      <div class="steps">
+        <div class="step"><div class="step-num">1</div><div class="step-content"><h4>Find the longest carbon chain</h4><p>This is the parent chain. Count all carbons. If there are multiple chains of equal length, choose the one with more substituents (branches).</p></div></div>
+        <div class="step"><div class="step-num">2</div><div class="step-content"><h4>Identify and number the substituents</h4><p>Number the chain from the end that gives substituents (branches) the lowest possible numbers. Common substituents: methyl (-CH3), ethyl (-C2H5), chloro (-Cl), bromo (-Br).</p></div></div>
+        <div class="step"><div class="step-num">3</div><div class="step-content"><h4>Name the substituents with numbers</h4><p>List substituents alphabetically with their position numbers. If the same substituent appears more than once, use di-, tri-, tetra- (these multiplying prefixes are ignored in alphabetization).</p></div></div>
+        <div class="step"><div class="step-num">4</div><div class="step-content"><h4>Add the suffix for the compound type</h4><p>Alkane = -ane, Alkene = -ene (with position of double bond), Alkyne = -yne, Alcohol = -ol, Aldehyde = -al, Ketone = -one, Carboxylic acid = -oic acid</p></div></div>
+      </div>
+
+      <div class="info-box example">
+        <div class="info-box-title">IUPAC Naming Examples</div>
+        <ul>
+          <li>CH3-CH2-CH2-CH3 = <strong>butane</strong> (4C chain, no branches, all single bonds)</li>
+          <li>CH3-CH(CH3)-CH3 = <strong>2-methylpropane</strong> (3C main chain, methyl at carbon 2)</li>
+          <li>CH3-CH2-CH=CH2 = <strong>1-butene</strong> (4C chain, double bond at carbon 1)</li>
+          <li>CH3-CH(Cl)-CH2-CH3 = <strong>2-chlorobutane</strong></li>
+          <li>CH3-CO-CH3 = <strong>propan-2-one</strong> (or acetone - common name)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="lesson">
+    <div class="lesson-title">10.4 Functional Groups</div>
+    <div class="lesson-body">
+      <p>A <em>functional group</em> is a specific group of atoms that gives an organic molecule its characteristic chemical properties. Organic chemistry is largely the chemistry of functional groups.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Functional Group</th><th>Structure</th><th>Suffix/Prefix</th><th>Example</th></tr></thead>
+          <tbody>
+            <tr><td>Alcohol</td><td class="formula-cell">-OH</td><td>-ol</td><td>Ethanol (CH3CH2OH)</td></tr>
+            <tr><td>Aldehyde</td><td class="formula-cell">-CHO</td><td>-al</td><td>Ethanal (CH3CHO)</td></tr>
+            <tr><td>Ketone</td><td class="formula-cell">C=O (middle)</td><td>-one</td><td>Propanone (CH3COCH3)</td></tr>
+            <tr><td>Carboxylic acid</td><td class="formula-cell">-COOH</td><td>-oic acid</td><td>Ethanoic acid (CH3COOH)</td></tr>
+            <tr><td>Ester</td><td class="formula-cell">-COO-</td><td>-anoate</td><td>Ethyl ethanoate</td></tr>
+            <tr><td>Amine</td><td class="formula-cell">-NH2</td><td>-amine / amino-</td><td>Methylamine</td></tr>
+            <tr><td>Amide</td><td class="formula-cell">-CONH2</td><td>-amide</td><td>Ethanamide</td></tr>
+            <tr><td>Ether</td><td class="formula-cell">R-O-R'</td><td>alkoxy-</td><td>Ethoxyethane</td></tr>
+            <tr><td>Halogenoalkane</td><td class="formula-cell">-X (X = halogen)</td><td>halo-</td><td>Chloromethane</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="lesson">
+    <div class="lesson-title">10.5 Isomers</div>
+    <div class="lesson-body">
+      <p><em>Isomers</em> are compounds with the same molecular formula but different structures. They are fundamentally different compounds with different physical and chemical properties.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Type of Isomerism</th><th>Difference</th><th>Example</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Structural (Constitutional)</strong></td><td>Different connectivity - different which atoms are bonded to which</td><td>Butane vs 2-methylpropane (both C4H10)</td></tr>
+            <tr><td><strong>Chain isomers</strong></td><td>Same formula, different chain length and branching</td><td>Pentane vs 2-methylbutane vs neopentane</td></tr>
+            <tr><td><strong>Positional isomers</strong></td><td>Same functional group, different position</td><td>1-propanol vs 2-propanol</td></tr>
+            <tr><td><strong>Functional group isomers</strong></td><td>Same formula, different functional group</td><td>Ethanol vs methoxymethane (both C2H6O)</td></tr>
+            <tr><td><strong>Geometric (cis/trans)</strong></td><td>Different spatial arrangement around C=C</td><td>cis-2-butene vs trans-2-butene</td></tr>
+            <tr><td><strong>Optical (enantiomers)</strong></td><td>Non-superimposable mirror images; chiral center present</td><td>L-alanine vs D-alanine</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="info-box note">
+        <div class="info-box-title">Chirality and Optical Isomers</div>
+        <p>A <strong>chiral center</strong> (also called a stereocenter) is a carbon bonded to four different groups. Chiral molecules have non-superimposable mirror images called <strong>enantiomers</strong>. They rotate plane-polarized light in opposite directions. Most biological molecules are chiral, and the two enantiomers can have very different biological effects (one may be a medicine, the other inactive or even harmful).</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="lesson">
+    <div class="lesson-title">10.6 Key Organic Reaction Mechanisms</div>
+    <div class="lesson-body">
+      <p>Organic reactions follow predictable mechanisms. Understanding the mechanism (the step-by-step electron movements) lets you predict products for any reaction.</p>
+
+      <div class="collapsible">
+        <div class="collapsible-header" onclick="toggleCollapsible(this)">
+          Substitution Reactions (SN1 and SN2)
+          <span class="collapsible-icon">+</span>
+        </div>
+        <div class="collapsible-body">
+          <p><strong>SN2 (Bimolecular Nucleophilic Substitution):</strong> A nucleophile attacks from the back side, simultaneously displacing the leaving group. One-step mechanism. Inverts the stereochemistry at the carbon. Favored with primary (and sometimes secondary) substrates and strong nucleophiles.</p>
+          <p><strong>SN1 (Unimolecular Nucleophilic Substitution):</strong> Two steps. Step 1: leaving group departs, forming a carbocation (rate-determining step). Step 2: nucleophile attacks. Gives racemic product (both stereoisomers). Favored with tertiary substrates and polar solvents.</p>
+        </div>
+      </div>
+
+      <div class="collapsible">
+        <div class="collapsible-header" onclick="toggleCollapsible(this)">
+          Elimination Reactions (E1 and E2)
+          <span class="collapsible-icon">+</span>
+        </div>
+        <div class="collapsible-body">
+          <p><strong>E2:</strong> A base abstracts a beta hydrogen while the leaving group departs - happens in a single concerted step. Favored by strong, bulky bases. Gives trans (anti) product predominantly.</p>
+          <p><strong>E1:</strong> First forms a carbocation (same step as SN1), then a base removes a proton. Less stereospecific. Favored with tertiary substrates at high temperatures.</p>
+          <p>Competition: SN2 vs E2 depends on temperature (higher temp favors elimination) and base bulkiness (bulky base favors E2 since it cannot easily access carbon for substitution).</p>
+        </div>
+      </div>
+
+      <div class="collapsible">
+        <div class="collapsible-header" onclick="toggleCollapsible(this)">
+          Addition Reactions (to Alkenes)
+          <span class="collapsible-icon">+</span>
+        </div>
+        <div class="collapsible-body">
+          <p>Alkenes (C=C) undergo addition reactions because the pi bond is weaker and can be broken to form two new sigma bonds.</p>
+          <ul>
+            <li><strong>Hydrohalogenation:</strong> HX adds across C=C. Markovnikov's rule: H attaches to the carbon with more H's (the less substituted carbon). Mechanism: proton adds first to form the more stable carbocation.</li>
+            <li><strong>Halogenation:</strong> X2 (Br2, Cl2) adds anti across the double bond via a cyclic halonium ion intermediate. Gives anti addition product.</li>
+            <li><strong>Hydration:</strong> Water adds across C=C in acid catalyst. Follows Markovnikov's rule (OH goes to more substituted carbon).</li>
+            <li><strong>Hydrogenation:</strong> H2 adds across C=C with a metal catalyst (Pt, Pd, Ni). Syn addition (both H's from same face).</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="collapsible">
+        <div class="collapsible-header" onclick="toggleCollapsible(this)">
+          Electrophilic Aromatic Substitution (EAS)
+          <span class="collapsible-icon">+</span>
+        </div>
+        <div class="collapsible-body">
+          <p>Benzene's aromatic ring is electron-rich and reacts with electrophiles. The overall result is substitution (not addition) because the ring's aromaticity must be preserved.</p>
+          <p>Key EAS reactions: nitration (HNO3/H2SO4), halogenation (Br2/FeBr3), Friedel-Crafts alkylation (RCl/AlCl3), Friedel-Crafts acylation (RCOCl/AlCl3), sulfonation (SO3/H2SO4).</p>
+          <p>Substituents on benzene direct new groups to specific positions. Activating groups (electron-donating) direct to ortho and para. Deactivating groups (electron-withdrawing) direct to meta (except halogens which deactivate but direct ortho/para).</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUIZ 10 -->
+  <div class="quiz-section">
+    <div class="quiz-header"><h3>Chapter 10 Quiz - Organic Chemistry</h3></div>
+    <div class="quiz-question" id="q10-1">
+      <div class="quiz-question-text">1. What is the IUPAC name of CH3-CH(CH3)-CH2-CH3?</div>
+      <div class="quiz-options">
+        <div class="quiz-option" onclick="selectOption(this,'q10-1','A')"><span class="opt-letter">A</span>3-methylbutane</div>
+        <div class="quiz-option" onclick="selectOption(this,'q10-1','B')"><span class="opt-letter">B</span>2-methylbutane</div>
+        <div class="quiz-option" onclick="selectOption(this,'q10-1','C')"><span class="opt-letter">C</span>1-methylbutane</div>
+        <div class="quiz-option" onclick="selectOption(this,'q10-1','D')"><span class="opt-letter">D</span>isopentane</div>
+      </div>
+      <div class="quiz-feedback" id="fb-q10-1"></div>
+    </div>
+    <div class="quiz-question" id="q10-2">
+      <div class="quiz-question-text">2. Which functional group is found in carboxylic acids?</div>
+      <div class="quiz-options">
+        <div class="quiz-option" onclick="selectOption(this,'q10-2','A')"><span class="opt-letter">A</span>-OH only</div>
+        <div class="quiz-option" onclick="selectOption(this,'q10-2','B')"><span class="opt-letter">B</span>-CHO</div>
+        <div class="quiz-option" onclick="selectOption(this,'q10-2','C')"><span class="opt-letter">C</span>-COOH</div>
+        <div class="quiz-option" onclick="selectOption(this,'q10-2','D')"><span class="opt-letter">D</span>-NH2</div>
+      </div>
+      <div class="quiz-feedback" id="fb-q10-2"></div>
+    </div>
+    <div class="quiz-question" id="q10-3">
+      <div class="quiz-question-text">3. HBr adds to propene (CH3-CH=CH2). According to Markovnikov's Rule, where does the Br go?</div>
+      <div class="quiz-options">
+        <div class="quiz-option" onclick="selectOption(this,'q10-3','A')"><span class="opt-letter">A</span>To the carbon with more hydrogens (carbon 1)</div>
+        <div class="quiz-option" onclick="selectOption(this,'q10-3','B')"><span class="opt-letter">B</span>To the carbon with fewer hydrogens (carbon 2)</div>
+        <div class="quiz-option" onclick="selectOption(this,'q10-3','C')"><span class="opt-letter">C</span>Randomly to either carbon</div>
+        <div class="quiz-option" onclick="selectOption(this,'q10-3','D')"><span class="opt-letter">D</span>To the terminal carbon only</div>
+      </div>
+      <div class="quiz-feedback" id="fb-q10-3"></div>
+    </div>
+    <div class="quiz-question" id="q10-4">
+      <div class="quiz-question-text">4. Two compounds have the formula C4H10 but are different compounds. What type of isomerism is this?</div>
+      <div class="quiz-options">
+        <div class="quiz-option" onclick="selectOption(this,'q10-4','A')"><span class="opt-letter">A</span>Geometric isomerism</div>
+        <div class="quiz-option" onclick="selectOption(this,'q10-4','B')"><span class="opt-letter">B</span>Optical isomerism</div>
+        <div class="quiz-option" onclick="selectOption(this,'q10-4','C')"><span class="opt-letter">C</span>Structural (chain) isomerism</div>
+        <div class="quiz-option" onclick="selectOption(this,'q10-4','D')"><span class="opt-letter">D</span>Conformational isomerism</div>
+      </div>
+      <div class="quiz-feedback" id="fb-q10-4"></div>
+    </div>
+
+    <button class="quiz-submit" onclick="submitQuiz('ch10',{'q10-1':'B','q10-2':'C','q10-3':'B','q10-4':'C'},{'q10-1':'Correct! The longest chain has 4 carbons (butane). The methyl branch is on carbon 2 (giving lower numbers). So: 2-methylbutane.','q10-2':'Correct! The carboxyl group -COOH has both a C=O and an -OH. It gives acidic properties. Found in acetic acid, amino acids, fatty acids.','q10-3':'Correct! Markovnikov\'s Rule: H adds to the carbon with more H\'s (carbon 1), and Br adds to the carbon with fewer H\'s (carbon 2, the middle carbon). This forms 2-bromopropane.','q10-4':'Correct! They have the same molecular formula but different connectivity (butane: straight chain vs 2-methylpropane: branched). This is structural/constitutional isomerism.'})">Submit Quiz</button>
+    <div class="quiz-score" id="score-ch10"><div class="quiz-score-num" id="score-ch10-num">0/4</div><div class="quiz-score-label">Quiz Complete.</div></div>
+  </div>
+
+  <div class="chapter-nav-btns">
+    <button class="chapter-nav-btn" onclick="showPage('ch9')">&#8592; Electrochemistry</button>
+    <button class="chapter-nav-btn" onclick="showPage('home')">Back to All Chapters &#8594;</button>
+  </div>
+</div>
+</div>
+
+
+<!-- JAVASCRIPT -->
+<script>
+// ================== PAGE NAVIGATION ==================
+const pages = ['home','ch1','ch2','ch3','ch4','ch5','ch6','ch7','ch8','ch9','ch10'];
+
+function showPage(id) {
+  pages.forEach(p => {
+    const el = document.getElementById('page-' + p);
+    if (el) el.style.display = 'none';
+  });
+  const target = document.getElementById('page-' + id);
+  if (target) {
+    target.style.display = 'block';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+  const navEl = document.getElementById('nav-' + id);
+  if (navEl) navEl.classList.add('active');
+}
+
+// Show home on load
+document.addEventListener('DOMContentLoaded', () => {
+  showPage('home');
+  updateCovalentName();
+});
+
+// ================== SCROLL PROGRESS ==================
+window.addEventListener('scroll', () => {
+  const doc = document.documentElement;
+  const scrolled = doc.scrollTop;
+  const total = doc.scrollHeight - doc.clientHeight;
+  const pct = total > 0 ? (scrolled / total) * 100 : 0;
+  document.getElementById('progressBar').style.width = pct + '%';
+});
+
+// ================== QUIZ SYSTEM ==================
+const quizState = {};
+
+function selectOption(el, questionId, choice) {
+  const parent = el.closest('.quiz-question');
+  parent.querySelectorAll('.quiz-option').forEach(o => o.classList.remove('selected'));
+  el.classList.add('selected');
+  if (!quizState[questionId]) quizState[questionId] = {};
+  quizState[questionId].selected = choice;
+}
+
+function submitQuiz(chapterId, answers, explanations) {
+  let correct = 0;
+  let total = Object.keys(answers).length;
+
+  Object.keys(answers).forEach(qId => {
+    const state = quizState[qId] || {};
+    const selected = state.selected;
+    const correctAns = answers[qId];
+    const fb = document.getElementById('fb-' + qId);
+    const parent = document.getElementById(qId);
+    if (!parent) return;
+
+    parent.querySelectorAll('.quiz-option').forEach(opt => {
+      const letter = opt.querySelector('.opt-letter').textContent;
+      if (letter === correctAns) opt.classList.add('correct');
+      if (selected && letter === selected && selected !== correctAns) opt.classList.add('wrong');
+    });
+
+    if (fb) {
+      fb.classList.add('show');
+      if (selected === correctAns) {
+        correct++;
+        fb.classList.add('correct');
+        fb.classList.remove('wrong');
+        fb.textContent = explanations[qId] || 'Correct!';
+      } else {
+        fb.classList.add('wrong');
+        fb.classList.remove('correct');
+        fb.textContent = (selected ? 'Incorrect. ' : 'Not answered. ') + (explanations[qId] || '');
+      }
+    }
+  });
+
+  const scoreEl = document.getElementById('score-' + chapterId);
+  const scoreNum = document.getElementById('score-' + chapterId + '-num');
+  if (scoreEl) scoreEl.classList.add('show');
+  if (scoreNum) {
+    scoreNum.textContent = correct + '/' + total;
+    scoreNum.style.color = correct === total ? 'var(--green)' : correct >= total/2 ? 'var(--yellow)' : 'var(--red)';
+  }
+}
+
+// ================== COVALENT NAMER ==================
+const prefixes = ['','mono','di','tri','tetra','penta','hexa','hepta','octa','nona','deca'];
+const ideEndings = {
+  'oxygen': 'oxide', 'chlorine': 'chloride', 'fluorine': 'fluoride', 'bromine': 'bromide'
+};
+
+function updateCovalentName() {
+  const c1 = parseInt(document.getElementById('elem1-count').value);
+  const e1 = document.getElementById('elem1').value;
+  const c2 = parseInt(document.getElementById('elem2-count').value);
+  const e2 = document.getElementById('elem2').value;
+
+  let p1 = c1 === 1 ? '' : prefixes[c1];
+  let p2 = prefixes[c2];
+  const ide = ideEndings[e2] || (e2 + 'ide');
+
+  // Vowel drop
+  const e2First = ide[0];
+  if (p2 && 'aeiou'.includes(e2First) && 'aeiou'.includes(p2[p2.length-1])) {
+    p2 = p2.slice(0, -1);
+  }
+
+  const name = (p1 + e1 + ' ' + p2 + ide).trim();
+  document.getElementById('covalent-name-result').textContent = 
+    name.charAt(0).toUpperCase() + name.slice(1);
+
+  const e1Sym = {carbon:'C',nitrogen:'N',sulfur:'S',phosphorus:'P',silicon:'Si'};
+  const e2Sym = {oxygen:'O',chlorine:'Cl',fluorine:'F',bromine:'Br'};
+  const sym1 = e1Sym[e1] || e1.charAt(0).toUpperCase();
+  const sym2 = e2Sym[e2] || e2.charAt(0).toUpperCase();
+  document.getElementById('covalent-formula-result').textContent = 
+    sym1 + (c1 > 1 ? c1 : '') + sym2 + (c2 > 1 ? c2 : '');
+}
+
+// ================== MOLE CALCULATOR ==================
+function calcMoles() {
+  const mass = parseFloat(document.getElementById('calc-mass').value);
+  const molar = parseFloat(document.getElementById('calc-molar').value);
+  const answerEl = document.getElementById('calc-answer');
+  if (mass && molar && molar !== 0) {
+    const moles = mass / molar;
+    const particles = moles * 6.022e23;
+    answerEl.classList.add('show');
+    answerEl.innerHTML = 
+      '<strong>' + moles.toFixed(4) + ' mol</strong><br>' +
+      '<span style="font-size:0.85rem;color:var(--text-dim)">' + 
+      particles.toExponential(3) + ' particles (Avogadro)</span>';
+  } else {
+    answerEl.classList.remove('show');
+  }
+}
+
+// ================== COLLAPSIBLE ==================
+function toggleCollapsible(header) {
+  const body = header.nextElementSibling;
+  const icon = header.querySelector('.collapsible-icon');
+  body.classList.toggle('open');
+  icon.classList.toggle('open');
+}
+</script>
+
+</body>
+</html>
